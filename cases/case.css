@@ -220,7 +220,7 @@ img { max-width: 100%; }
 .other-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .other-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .18s, border-color .18s; }
 .other-card:hover { transform: translateY(-3px); border-color: rgba(244, 180, 0, .65); }
-.other-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a1424; }
+.other-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #0a1424; }
 .other-card span { padding: 9px 10px 11px; font-size: 13px; font-weight: 800; line-height: 1.35; color: var(--ink); }
 .other-card small { display: block; font-size: 11.5px; font-weight: 700; color: var(--gold-deep); margin-bottom: 2px; }
 .other-foot { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }

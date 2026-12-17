@@ -203,8 +203,12 @@
           if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
         });
       });
-      var h = (location.hash || '').replace('#', '');
-      if (['eva', 'interior', 'special'].indexOf(h) !== -1) apply(h);
+      function fromHash() {
+        var h = (location.hash || '').replace('#', '');
+        apply(['eva', 'interior', 'special'].indexOf(h) !== -1 ? h : 'all');
+      }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
     })();
   </script>
 </body>
