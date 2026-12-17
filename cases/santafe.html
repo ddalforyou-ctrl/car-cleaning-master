@@ -155,21 +155,21 @@
       </div>
       <div class="video-grid">
   <figure class="video-item">
-    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-floor-suction.jpg" width="480" height="852">
+    <video loop muted playsinline controls preload="none" poster="../images/cases/santafe/poster-floor-suction.jpg" width="480" height="852">
       <source src="../images/cases/santafe/floor-suction.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/floor-suction.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
     <figcaption><strong>바닥 카펫 습식 석션</strong>시트를 탈거한 바닥 카펫을 습식 석션으로 뽑아내는 장면 (약 19초)</figcaption>
   </figure>
   <figure class="video-item">
-    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-floor-steam-extract.jpg" width="1280" height="720">
+    <video loop muted playsinline controls preload="none" poster="../images/cases/santafe/poster-floor-steam-extract.jpg" width="1280" height="720">
       <source src="../images/cases/santafe/floor-steam-extract.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/floor-steam-extract.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
     <figcaption><strong>바닥 카펫 고온 스팀 · 습식 추출</strong>고온 스팀과 습식 추출 노즐로 바닥 카펫을 세척하는 장면 (약 10초)</figcaption>
   </figure>
   <figure class="video-item">
-    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-floor-steam-wash.jpg" width="1280" height="720">
+    <video loop muted playsinline controls preload="none" poster="../images/cases/santafe/poster-floor-steam-wash.jpg" width="1280" height="720">
       <source src="../images/cases/santafe/floor-steam-wash.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/floor-steam-wash.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
@@ -198,7 +198,7 @@
       <div style="height:18px"></div>
       <div class="video-grid video-grid--portrait">
   <figure class="video-item">
-    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-evap-cleaning.jpg" width="560" height="996">
+    <video loop muted playsinline controls preload="none" poster="../images/cases/santafe/poster-evap-cleaning.jpg" width="560" height="996">
       <source src="../images/cases/santafe/evap-cleaning.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/evap-cleaning.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
@@ -301,7 +301,8 @@
     </div>
   </footer>
   <script>
-    /* 시공 영상: 페이지에 보이는 동안 자동 반복 재생, 화면 밖으로 나가면 잠시 멈춰 데이터·발열을 아낍니다. */
+    /* 시공 영상: 페이지에 보이는 동안 자동 반복 재생(움짤처럼), 화면 밖으로 나가면 잠시 멈추고
+       영상은 화면에 가까워질 때 받기 시작해 모바일 데이터와 발열을 아낍니다. */
     (function () {
       var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
       if (!vids.length) return;
@@ -317,10 +318,12 @@
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           var v = e.target;
-          if (e.isIntersecting) { if (!v.__userPaused) play(v); }
-          else if (!v.paused) { v.__autoPause = true; v.pause(); }
+          if (e.isIntersecting) {
+            if (v.preload !== 'auto') v.preload = 'auto';   /* 화면에 닿기 전에 미리 받기 시작 */
+            if (!v.__userPaused) play(v);
+          } else if (!v.paused) { v.__autoPause = true; v.pause(); }
         });
-      }, { rootMargin: '300px 0px', threshold: 0.01 });
+      }, { rootMargin: '600px 0px', threshold: 0.01 });
       vids.forEach(function (v) { io.observe(v); });
     })();
   </script>
