@@ -268,6 +268,10 @@
     .btn-ghost-dark { background: #fff; color: var(--ink); border: 1px solid var(--line); }
     .btn-kakao { background: #fee500; color: #191919; box-shadow: 0 10px 26px rgba(254, 229, 0, .22); }
     .btn-kakao:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(254, 229, 0, .3); }
+    .btn-case { background: linear-gradient(180deg, #14305a, #0b1c35); color: #ffd766; border: 1.5px solid var(--gold); box-shadow: 0 10px 24px rgba(8, 17, 32, .28); }
+    .btn-case:hover { transform: translateY(-1px); background: linear-gradient(180deg, #1a3b6c, #0f2547); }
+    .btn-blog { background: #03c75a; color: #fff; }
+    .btn-blog:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(3, 199, 90, .32); }
     .btn-naver { background: #03c75a; color: #fff; box-shadow: 0 10px 26px rgba(3, 199, 90, .24); }
     .btn-naver:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(3, 199, 90, .32); }
     .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .12); }
@@ -361,6 +365,38 @@
       box-shadow: 0 8px 20px rgba(244, 180, 0, .32);
     }
     .svc-cta svg { width: 14px; height: 14px; }
+    .svc-cta { position: relative; z-index: 3; }
+    .svc-case-link {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 12px; padding: 10px 14px; border-radius: 11px;
+      border: 1px solid rgba(244, 180, 0, .5); background: rgba(244, 180, 0, .08);
+      color: #ffd766; font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+      transition: background .15s, border-color .15s;
+    }
+    .svc-case-link:hover { background: rgba(244, 180, 0, .2); border-color: var(--gold); }
+    .svc-case-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 24px; }
+
+    /* ===== Case banner ===== */
+    .case-banner { padding: 30px 0 0; background: var(--bg); }
+    .case-banner-card {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      min-height: 210px; padding: 30px 34px; border-radius: 22px; overflow: hidden; color: #fff;
+      background: linear-gradient(100deg, rgba(6, 13, 25, .95) 0%, rgba(8, 17, 32, .82) 44%, rgba(8, 17, 32, .38) 100%), url("images/cases/bmw/01.jpg") center 58% / cover no-repeat;
+      border: 1px solid rgba(244, 180, 0, .38); box-shadow: var(--shadow);
+    }
+    .case-banner-card:hover { border-color: var(--gold); }
+    .case-banner-copy { position: relative; z-index: 1; min-width: 0; }
+    .case-banner-copy .eyebrow { color: var(--gold); margin-bottom: 8px; }
+    .case-banner-copy h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+    .case-banner-copy p { margin-top: 8px; color: #c2d1e4; font-size: 15px; max-width: 560px; }
+    .case-banner-arrow {
+      position: relative; z-index: 1; flex: none; width: 58px; height: 58px; border-radius: 50%;
+      background: linear-gradient(180deg, #ffd766, #f1ae00); color: #1b1400; display: grid; place-items: center;
+      box-shadow: 0 12px 28px rgba(244, 180, 0, .42);
+    }
+    .case-banner-arrow svg { width: 26px; height: 26px; }
+    .cases-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .cases-actions .btn { padding: 12px 18px; font-size: 14.5px; border-radius: 12px; }
 
     /* ===== Pricing ===== */
     .pricing { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -431,7 +467,7 @@
     .cases .section-head h2 { color: #fff; }
     .cases .section-head p { color: #b9cbe2; }
     .cases .eyebrow { color: var(--gold); }
-    .cases-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .case-card {
       margin: 0; border-radius: var(--radius); overflow: hidden; background: #fff;
       box-shadow: 0 16px 36px rgba(0, 0, 0, .3);
@@ -441,19 +477,18 @@
       display: block; width: 100%; height: auto; object-fit: cover; transition: transform .45s ease;
     }
     .case-card:hover img { transform: scale(1.03); }
-    .case-card figcaption { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 3px; }
+    .case-card { color: inherit; transition: transform .2s, box-shadow .2s; }
+    .case-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0, 0, 0, .38); }
+    .case-card .cc-body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
     .case-tag {
       align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
       color: var(--gold-deep); background: var(--gold-soft); border-radius: 6px; padding: 3px 9px; margin-bottom: 5px;
     }
-    .case-card figcaption strong { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; color: var(--ink); }
+    .case-card .cc-body strong { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; color: var(--ink); }
     .case-desc { font-size: 13.5px; color: var(--body); font-weight: 600; }
-    .case--a { grid-column: span 3; }
-    .case--b { grid-column: span 2; }
-    .case--c { grid-column: span 3; }
-    .case--a img { aspect-ratio: 3 / 2; }
-    .case--b img { aspect-ratio: 4 / 3; }
-    .case--c img { aspect-ratio: 3 / 2; }
+    .case-card img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .case-more { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13.5px; font-weight: 800; color: var(--gold-deep); }
+    .case-more::after { content: "→"; }
 
     /* ===== FAQ ===== */
     .faq { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -535,7 +570,15 @@
       .hero-facts { margin-top: 22px; padding-top: 18px; }
       .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .hero-actions .btn { width: 100%; padding: 14px 12px; font-size: 15px; }
-      .hero-actions .btn-phone, .hero-actions .btn-blog { grid-column: 1 / -1; }
+      .hero-actions .btn-phone, .hero-actions .btn-case-link, .hero-actions .btn-blog { grid-column: 1 / -1; }
+      .case-banner { padding: 18px 0 0; }
+      .case-banner-card { padding: 22px 18px; min-height: 168px; border-radius: 18px; gap: 12px; }
+      .case-banner-copy p { font-size: 13.5px; }
+      .case-banner-arrow { width: 44px; height: 44px; }
+      .case-banner-arrow svg { width: 20px; height: 20px; }
+      .cases-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .cases-actions .btn { width: 100%; }
+      .case-card img { aspect-ratio: 16 / 10; }
       .cta-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
       .cta-links .btn { width: 100%; padding: 13px 12px; font-size: 15px; }
       .cta-links .btn-phone, .cta-links .btn-blog { grid-column: 1 / -1; }
@@ -551,9 +594,8 @@
       .cta-phone { width: 100%; }
       .hero-photo { margin-top: 8px; }
       .cases-grid { grid-template-columns: 1fr; gap: 14px; }
-      .case--a, .case--b, .case--c { grid-column: auto; }
-      .case-card figcaption { padding: 15px 16px; }
-      .case-card figcaption strong { font-size: 15.5px; }
+      .case-card .cc-body { padding: 15px 16px; }
+      .case-card .cc-body strong { font-size: 15.5px; }
       .cta-tel { font-size: 32px; }
       .footer-top { flex-direction: column; }
       .section-head p { font-size: 15.5px; }
@@ -572,8 +614,11 @@
     }
     @media (max-width: 345px) {
       .hero-actions, .cta-links { grid-template-columns: 1fr; }
-      .hero-actions .btn-phone, .hero-actions .btn-blog,
+      .hero-actions .btn-phone, .hero-actions .btn-case-link, .hero-actions .btn-blog,
       .cta-links .btn-phone, .cta-links .btn-blog { grid-column: auto; }
+      .case-banner-card { padding: 18px 14px; gap: 10px; }
+      .case-banner-copy h2 { font-size: 21px; }
+      .case-banner-arrow { width: 38px; height: 38px; }
     }
   </style>
 </head>
@@ -599,7 +644,7 @@
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
         <a href="#services">전문 분야</a>
-        <a href="#cases">시공 사례</a>
+        <a href="cases/index.html">시공 사례</a>
         <a href="#pricing">가격 안내</a>
         <a href="#branches">지점 안내</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -629,6 +674,10 @@
           <a class="btn btn-gold btn-phone" href="tel:010-8872-8062">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             전화 상담 010-8872-8062
+          </a>
+          <a class="btn btn-case btn-case-link" href="cases/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="M21 16l-5-5-4.5 4.5L9 13l-6 6"/></svg>
+            시공 사례 보기
           </a>
           <a class="btn btn-kakao" href="http://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.2-9.4 7.2 0 2.5 1.7 4.7 4.3 6.1l-1 3.5c-.1.4.3.7.6.5l4.1-2.7c.4.1.9.1 1.4.1 5.2 0 9.4-3.2 9.4-7.2S17.2 3.2 12 3.2z"/></svg>
@@ -676,6 +725,22 @@
     </div>
   </section>
 
+  <!-- ===== Case Banner ===== -->
+  <section class="case-banner" aria-label="시공 사례 바로가기">
+    <div class="container">
+      <a class="case-banner-card" href="cases/index.html">
+        <div class="case-banner-copy">
+          <span class="eyebrow">Work · 실제 시공 사례</span>
+          <h2>실제 시공 사례 보기</h2>
+          <p>차량별 사진과 영상으로 직접 확인하세요. 전·후 비교부터 작업 과정까지 홈페이지에서 바로 보실 수 있습니다.</p>
+        </div>
+        <span class="case-banner-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <!-- ===== Services ===== -->
   <section class="section services" id="services">
     <div class="container">
@@ -700,6 +765,7 @@
               <span class="svc-price">100,000원~<small>현대·기아</small></span>
               <a class="svc-cta" href="tel:010-8872-8062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
             </div>
+            <a class="svc-case-link" href="cases/index.html#eva">관련 시공 사례 보기 →</a>
           </div>
         </article>
         <article class="svc-card">
@@ -717,6 +783,7 @@
               <span class="svc-price">120,000원~<small>경차 기준</small></span>
               <a class="svc-cta" href="tel:010-8872-8062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
             </div>
+            <a class="svc-case-link" href="cases/index.html#interior">관련 시공 사례 보기 →</a>
           </div>
         </article>
         <article class="svc-card">
@@ -734,6 +801,7 @@
               <span class="svc-price">원인별 견적<small>상담 후 안내</small></span>
               <a class="svc-cta" href="tel:010-8872-8062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
             </div>
+            <a class="svc-case-link" href="cases/index.html#special">관련 시공 사례 보기 →</a>
           </div>
         </article>
         <article class="svc-card">
@@ -751,6 +819,7 @@
               <span class="svc-price">출장 상담<small>지역·일정 문의</small></span>
               <a class="svc-cta" href="tel:010-8872-8062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
             </div>
+            <a class="svc-case-link" href="cases/index.html">시공 사례 보기 →</a>
           </div>
         </article>
       </div>
@@ -763,71 +832,76 @@
       <div class="section-head">
         <span class="eyebrow">Work</span>
         <h2>실제 시공 사례</h2>
-        <p>카크리닝마스터가 직접 작업한 차량입니다. 내시경으로 내부를 확인하며 세척하고, 헹굼수가 맑아질 때까지 반복합니다.</p>
+        <p>카크리닝마스터가 직접 작업한 차량입니다. 카드를 누르면 차량별 사진과 영상으로 바로 들어갑니다.</p>
+        <div class="cases-actions">
+          <a class="btn btn-gold" href="cases/index.html">시공 사례 보기 →</a>
+          <a class="btn btn-blog" href="https://m.blog.naver.com/ntwo2002" target="_blank" rel="noopener">네이버 블로그에서 시공 사례 더 보기</a>
+        </div>
       </div>
       <div class="cases-grid">
-        <figure class="case-card case--a">
-          <img src="images/case_blower.jpg" alt="내시경 방식 에바크리닝 블로우모터 세척 전후 비교 실제 시공 사진" width="644" height="428" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="case-tag">에바크리닝</span>
-            <strong>내시경 방식 에바크리닝</strong>
-            <span class="case-desc">블로우모터 세척 전 / 후</span>
-          </figcaption>
-        </figure>
-
-        <figure class="case-card case--a">
-          <img src="images/case_water.jpg" alt="에바크리닝 3단계 헹굼수 확인 실제 시공 사진" width="644" height="430" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="case-tag">에바크리닝</span>
-            <strong>3단계 헹굼수 확인</strong>
-            <span class="case-desc">맑은 물이 나올 때까지 세척</span>
-          </figcaption>
-        </figure>
-
-        <figure class="case-card case--b">
-          <img src="images/carpet_suction.jpg" alt="시트 카펫 탈거 습식 석션 세척 실제 시공 사진" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption>
+        <a class="case-card" href="cases/santafe.html">
+          <img src="images/cases/santafe/21.jpg" alt="싼타페 1년 방치 복구 실내크리닝 마감 사진" width="1400" height="1050" loading="lazy" decoding="async">
+          <span class="cc-body">
             <span class="case-tag">실내크리닝</span>
-            <strong>시트·카펫 탈거 습식 석션 세척</strong>
-            <span class="case-desc">탈거 후 안쪽까지 석션</span>
-          </figcaption>
-        </figure>
+            <strong>싼타페 1년 방치 복구 실내크리닝</strong>
+            <span class="case-desc">시트·카펫 탈거 후 바닥 석션·스팀 세척 3일 작업</span>
+            <span class="case-more">사진 더 보기</span>
+          </span>
+        </a>
 
-        <figure class="case-card case--b">
-          <img src="images/interior_hero.jpg" alt="싼타페 실내크리닝 마감 실제 시공 사진" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="case-tag">실내크리닝</span>
-            <strong>싼타페 실내크리닝 마감</strong>
-            <span class="case-desc">시트 탈거 후 카펫·바닥까지</span>
-          </figcaption>
-        </figure>
-
-        <figure class="case-card case--b">
-          <img src="images/car_avante.jpg" alt="아반떼 MD 에바크리닝 실제 시공 사진" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="case-tag">에바크리닝</span>
-            <strong>아반떼 MD 에바크리닝</strong>
-            <span class="case-desc">일산본점 시공</span>
-          </figcaption>
-        </figure>
-
-        <figure class="case-card case--c">
+        <a class="case-card" href="cases/bmw.html">
           <img src="images/car_bmw.jpg" alt="BMW 3시리즈 담배냄새 제거 특수세차 실제 시공 사진" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption>
+          <span class="cc-body">
             <span class="case-tag">특수세차</span>
-            <strong>BMW 3시리즈 담배냄새 제거 특수세차</strong>
-            <span class="case-desc">원인별 맞춤 케어</span>
-          </figcaption>
-        </figure>
+            <strong>BMW 3시리즈 담배냄새 제거</strong>
+            <span class="case-desc">시트 탈거 실내크리닝 + 내시경 방식 에바크리닝</span>
+            <span class="case-more">사진 더 보기</span>
+          </span>
+        </a>
 
-        <figure class="case-card case--c">
-          <img src="images/car_seltos.jpg" alt="셀토스 실내·에바크리닝 실제 시공 사진" width="1200" height="1600" loading="lazy" decoding="async">
-          <figcaption>
+        <a class="case-card" href="cases/avante.html">
+          <img src="images/car_avante.jpg" alt="아반떼 MD 에바크리닝 실제 시공 사진" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="cc-body">
+            <span class="case-tag">에바크리닝</span>
+            <strong>아반떼 MD 내시경 방식 에바크리닝</strong>
+            <span class="case-desc">블로우모터 탈거 세척 · 배출수 3단계 확인</span>
+            <span class="case-more">사진 더 보기</span>
+          </span>
+        </a>
+
+        <a class="case-card" href="cases/ray.html">
+          <img src="images/cases/ray/01.jpg" alt="기아 레이 에바크리닝 실제 시공 사진" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="cc-body">
+            <span class="case-tag">에바크리닝</span>
+            <strong>기아 레이 내시경 방식 에바크리닝</strong>
+            <span class="case-desc">블로우모터 전·후 비교 · 내시경 분사</span>
+            <span class="case-more">사진 더 보기</span>
+          </span>
+        </a>
+
+        <a class="case-card" href="cases/seltos.html">
+          <img src="images/car_seltos.jpg" alt="셀토스 실내·에바크리닝 실제 시공 사진" width="1050" height="1400" loading="lazy" decoding="async">
+          <span class="cc-body">
             <span class="case-tag">실내크리닝</span>
-            <strong>셀토스 실내·에바크리닝</strong>
+            <strong>기아 셀토스 시트 탈거 실내크리닝</strong>
             <span class="case-desc">실내크리닝 + 에바크리닝 동시 시공</span>
-          </figcaption>
-        </figure>
+            <span class="case-more">사진 더 보기</span>
+          </span>
+        </a>
+
+        <a class="case-card" href="cases/qm6.html">
+          <img src="images/cases/qm6/05.jpg" alt="르노 QM6 시트 탈거 실내크리닝 실제 시공 사진" width="1050" height="1400" loading="lazy" decoding="async">
+          <span class="cc-body">
+            <span class="case-tag">실내크리닝</span>
+            <strong>르노 QM6 시트 탈거 실내크리닝</strong>
+            <span class="case-desc">바닥 석션부터 콘솔·도어트림 마감까지</span>
+            <span class="case-more">사진 더 보기</span>
+          </span>
+        </a>
+      </div>
+      <div class="cases-actions" style="margin-top:22px">
+        <a class="btn btn-gold" href="cases/index.html">시공 사례 보기 →</a>
+        <a class="btn btn-blog" href="https://m.blog.naver.com/ntwo2002" target="_blank" rel="noopener">네이버 블로그에서 시공 사례 더 보기</a>
       </div>
     </div>
   </section>
@@ -1051,6 +1125,19 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.svc-card').forEach(function (card) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          var link = card.querySelector('.svc-case-link');
+          if (link) location.href = link.href;
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>

@@ -1,6 +1,7 @@
 # 카크리닝마스터 홈페이지 robots.txt — AI 검색 크롤러 허용
 User-agent: *
 Allow: /
+Allow: /cases/
 
 User-agent: GPTBot
 Allow: /
