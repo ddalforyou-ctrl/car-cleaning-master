@@ -45,7 +45,10 @@
           {"@type": "AdministrativeArea", "name": "고양시 일산동구 정발산동"},
           {"@type": "AdministrativeArea", "name": "고양시 일산동구 중산동"},
           {"@type": "AdministrativeArea", "name": "고양시 일산동구 식사동"},
-          {"@type": "AdministrativeArea", "name": "고양시 일산동구 고봉동"}
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 고봉동"},
+          {"@type": "City", "name": "파주시"},
+          {"@type": "City", "name": "김포시"},
+          {"@type": "City", "name": "서울특별시 은평구"}
         ],
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
@@ -635,9 +638,12 @@
 
     /* ===== 일산 지역 안내 ===== */
     .region-guide { background: var(--bg); padding-top: 0; }
-    .region-guide-text { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 20px 24px; font-size: 15.5px; line-height: 1.7; color: var(--body); box-shadow: var(--shadow-sm); }
+    .region-guide .section-head p { color: #1e293b; font-size: 16px; font-weight: 600; }
+    .region-guide-text { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 20px 24px; font-size: 16px; line-height: 1.75; color: #0f172a; font-weight: 500; box-shadow: var(--shadow-sm); }
+    .region-guide-text strong { font-weight: 700; color: #0f172a; }
     @media (max-width: 720px) {
-      .region-guide-text { padding: 16px 16px; font-size: 14.5px; }
+      .region-guide .section-head p { font-size: 15px; line-height: 1.6; }
+      .region-guide-text { padding: 16px 16px; font-size: 15.5px; line-height: 1.72; }
     }
   </style>
 </head>
@@ -1043,7 +1049,7 @@
         <h2 id="region-guide-title">일산 지역 안내</h2>
         <p>일산본점 — 고양시 일산동구 백마로 532 1층(풍동) · 영업시간 09:00~20:00 · 전화 010-8872-8062</p>
       </div>
-      <p class="region-guide-text">일산동구 전역(풍동·백석동·마두동·장항동·정발산동·중산동·식사동·고봉동 등)에서 실내크리닝·내시경 방식 에바크리닝·특수세차 방문 상담을 받습니다. 출장 가능 지역과 일정은 전화로 확인해 주세요.</p>
+      <p class="region-guide-text"><strong>일산동구 전역(풍동·백석동·마두동·장항동·정발산동·중산동·식사동·고봉동 등)</strong>에서 실내크리닝·내시경 방식 에바크리닝·특수세차 방문 상담을 받습니다. <strong>파주·김포·은평 지역도 픽업·출장 가능합니다.</strong> 출장 가능 지역과 일정은 전화로 확인해 주세요.</p>
     </div>
   </section>
 
