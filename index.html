@@ -13,6 +13,7 @@
   <meta property="og:description" content="내시경 방식 에바크리닝, 시트·카페트 탈거 습식 실내크리닝, 특수세차, 찾아가는 출장 서비스. 일산본점·강서공항점. 010-8872-8062">
   <meta property="og:locale" content="ko_KR">
   <link rel="canonical" href="https://ddalforyou-ctrl.github.io/car-cleaning-master/">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
   <!-- Schema.org: LocalBusiness (일산본점, 강서공항점) -->
   <script type="application/ld+json">
@@ -158,6 +159,17 @@
   </script>
 
   <style>
+    /* ===== Display font: Paperlogy (OFL, commercial use OK) via jsDelivr ===== */
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2") format("woff2");
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2") format("woff2");
+      font-weight: 900; font-style: normal; font-display: swap;
+    }
     :root {
       --navy: #081120;
       --navy-2: #0e1d35;
@@ -177,6 +189,7 @@
       --shadow: 0 12px 32px rgba(15, 26, 43, .08);
       --shadow-sm: 0 4px 14px rgba(15, 26, 43, .06);
       --max: 1120px;
+      --display: "Paperlogy", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Nanum Gothic", sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -203,7 +216,8 @@
     .section { padding: 84px 0; }
     .section-head { margin-bottom: 40px; }
     .section-head h2 {
-      font-size: clamp(26px, 3.4vw, 38px); line-height: 1.28; font-weight: 800; letter-spacing: -.02em;
+      font-family: var(--display);
+      font-size: clamp(26px, 3.4vw, 38px); line-height: 1.24; font-weight: 900; letter-spacing: -.03em;
     }
     .section-head p { margin-top: 12px; color: var(--body); font-size: 17px; max-width: 680px; }
 
@@ -215,11 +229,9 @@
       border-bottom: 1px solid rgba(255, 255, 255, .08);
     }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 70px; }
-    .brand { display: flex; align-items: center; gap: 11px; color: #fff; }
+    .brand { display: flex; align-items: center; color: #fff; flex: none; }
+    .brand-logo { display: block; height: 46px; width: auto; }
     .brand-mark { width: 40px; height: 40px; flex: none; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-text strong { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
-    .brand-text span { font-size: 11px; color: #9fb3cc; letter-spacing: .02em; margin-top: 3px; }
     .main-nav { display: flex; gap: 30px; font-size: 15px; font-weight: 600; color: #c9d6e6; }
     .main-nav a { padding: 6px 0; transition: color .15s; }
     .main-nav a:hover { color: var(--gold); }
@@ -261,10 +273,11 @@
     }
     .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(244,180,0,.22); }
     .hero h1 {
-      font-size: clamp(34px, 4.9vw, 54px); line-height: 1.2; font-weight: 800; letter-spacing: -.025em;
+      font-family: var(--display);
+      font-size: clamp(34px, 4.9vw, 54px); line-height: 1.16; font-weight: 900; letter-spacing: -.03em;
     }
     .hero h1 .gold { color: var(--gold); }
-    .hero h1 .thin { display: block; font-size: clamp(20px, 2.4vw, 27px); font-weight: 600; color: #b9cbe2; letter-spacing: -.01em; margin-bottom: 10px; }
+    .hero h1 .thin { display: block; font-family: var(--display); font-size: clamp(20px, 2.4vw, 27px); font-weight: 800; color: #c3d3e6; letter-spacing: -.02em; margin-bottom: 10px; }
     .hero-desc { margin-top: 20px; color: #c2d1e4; font-size: 17px; max-width: 560px; }
     .hero-desc strong { color: #fff; font-weight: 700; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -365,7 +378,7 @@
       -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     }
     .svc-body { position: relative; z-index: 1; padding: 18px 24px 24px; display: flex; flex-direction: column; flex: 1; }
-    .svc-body h3 { font-size: 21px; font-weight: 800; color: #fff; letter-spacing: -.015em; line-height: 1.35; }
+    .svc-body h3 { font-family: var(--display); font-size: 21px; font-weight: 800; color: #fff; letter-spacing: -.025em; line-height: 1.32; }
     .svc-body p { margin-top: 9px; color: #b3c6de; font-size: 14.8px; flex: 1; }
     .svc-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -402,7 +415,7 @@
     .case-banner-card:hover { border-color: var(--gold); }
     .case-banner-copy { position: relative; z-index: 1; min-width: 0; }
     .case-banner-copy .eyebrow { color: var(--gold); margin-bottom: 8px; }
-    .case-banner-copy h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+    .case-banner-copy h2 { font-family: var(--display); font-size: clamp(24px, 3.2vw, 36px); font-weight: 900; letter-spacing: -.03em; line-height: 1.2; }
     .case-banner-copy p { margin-top: 8px; color: #c2d1e4; font-size: 15px; max-width: 560px; }
     .case-banner-arrow {
       position: relative; z-index: 1; flex: none; width: 58px; height: 58px; border-radius: 50%;
@@ -425,7 +438,7 @@
       box-shadow: 0 20px 44px rgba(11, 28, 53, .28);
     }
     .price-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-    .price-card-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+    .price-card-head h3 { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.025em; }
     .price-badge {
       font-size: 11.5px; font-weight: 800; background: var(--gold); color: #1c1400;
       border-radius: 999px; padding: 3px 10px;
@@ -464,7 +477,7 @@
       background: linear-gradient(180deg, var(--gold), var(--cyan));
     }
     .branch-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .branch-top h3 { font-size: 23px; font-weight: 800; letter-spacing: -.01em; }
+    .branch-top h3 { font-family: var(--display); font-size: 23px; font-weight: 800; letter-spacing: -.025em; }
     .branch-badge { font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-deep); }
     .branch-list { display: flex; flex-direction: column; gap: 12px; }
     .branch-list li { display: flex; gap: 11px; align-items: flex-start; font-size: 15.5px; color: var(--body); }
@@ -536,7 +549,7 @@
       color: #fff; padding: 62px 0;
     }
     .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
-    .cta-inner h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+    .cta-inner h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -.03em; line-height: 1.22; }
     .cta-inner p { color: #b8cbe2; margin-top: 8px; font-size: 15.5px; }
     .cta-phone { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
     .cta-tel {
@@ -572,11 +585,9 @@
       .section { padding: 60px 0; }
       .header-inner { height: 62px; gap: 12px; }
       .brand { min-width: 0; gap: 9px; }
-      .brand-text strong { white-space: nowrap; }
+      .brand-logo { height: 38px; }
       .header-cta { flex: none; }
-      .brand-text span { display: none; }
       .brand-mark { width: 34px; height: 34px; }
-      .brand-text strong { font-size: 16.5px; }
       .header-cta { padding: 9px 13px; font-size: 13.5px; gap: 6px; }
       .hero { padding: 36px 0 48px; }
       .hero-badge { margin-bottom: 16px; font-size: 12.5px; padding: 6px 12px; }
@@ -621,8 +632,8 @@
       .hero h1 .thin { font-size: 18px; overflow-wrap: anywhere; }
       .header-inner { gap: 8px; }
       .brand { gap: 7px; }
+      .brand-logo { height: 34px; }
       .brand-mark { width: 30px; height: 30px; }
-      .brand-text strong { font-size: 13.5px; }
       .header-cta { font-size: 11.5px; padding: 8px 9px; gap: 5px; }
       .header-cta svg { width: 13px; height: 13px; }
       .hero-actions .btn, .cta-links .btn { font-size: 14px; }
@@ -653,19 +664,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="카크리닝마스터 홈">
-        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="13" fill="#f4b400"/>
-          <path d="M7 30.5c1.2-4.4 4.4-6.6 9.3-7.6l3.9-4.6c1-1.2 2.5-1.9 4.1-1.9h7.2c1.9 0 3.6.8 4.8 2.2l2.7 3.2c3.2.6 5.4 2.2 6.7 5.2v3.5H7z" fill="#081120"/>
-          <circle cx="15.5" cy="31.5" r="4.2" fill="#f4b400" stroke="#081120" stroke-width="2.4"/>
-          <circle cx="33.5" cy="31.5" r="4.2" fill="#f4b400" stroke="#081120" stroke-width="2.4"/>
-          <path d="M21 21.5h7.5l1.5 3.5H19z" fill="#f4b400"/>
-          <circle cx="39.5" cy="12" r="2.4" fill="#fff"/>
-          <circle cx="43" cy="18" r="1.6" fill="#fff" opacity=".85"/>
-        </svg>
-        <span class="brand-text">
-          <strong>카크리닝마스터</strong>
-          <span>실내크리닝 · 에바크리닝 · 특수세차</span>
-        </span>
+        <img class="brand-logo" src="images/brand-logo.svg" alt="카크리닝마스터" width="462" height="100">
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
         <a href="#services">전문 분야</a>
