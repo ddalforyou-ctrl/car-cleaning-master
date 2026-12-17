@@ -151,25 +151,25 @@
       <div class="section-head">
         <span class="eyebrow">Video</span>
         <h2>바닥 카펫 습식 석션 · 스팀 세척</h2>
-      <p>시트를 탈거한 바닥 카펫을 습식 석션과 고온 스팀으로 뽑아내고 세척하는 실제 작업 영상입니다. 재생 버튼을 눌러 시청하실 수 있습니다.</p>
+      <p>시트를 탈거한 바닥 카펫을 습식 석션과 고온 스팀으로 뽑아내고 세척하는 실제 작업 영상입니다. 페이지를 열면 영상이 바로 자동으로 반복 재생됩니다. 잠시 멈추려면 일시정지 버튼을 누르세요.</p>
       </div>
       <div class="video-grid">
   <figure class="video-item">
-    <video controls playsinline preload="metadata" poster="../images/cases/santafe/poster-floor-suction.jpg" width="480" height="852">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-floor-suction.jpg" width="480" height="852">
       <source src="../images/cases/santafe/floor-suction.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/floor-suction.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
     <figcaption><strong>바닥 카펫 습식 석션</strong>시트를 탈거한 바닥 카펫을 습식 석션으로 뽑아내는 장면 (약 19초)</figcaption>
   </figure>
   <figure class="video-item">
-    <video controls playsinline preload="metadata" poster="../images/cases/santafe/poster-floor-steam-extract.jpg" width="1280" height="720">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-floor-steam-extract.jpg" width="1280" height="720">
       <source src="../images/cases/santafe/floor-steam-extract.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/floor-steam-extract.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
     <figcaption><strong>바닥 카펫 고온 스팀 · 습식 추출</strong>고온 스팀과 습식 추출 노즐로 바닥 카펫을 세척하는 장면 (약 10초)</figcaption>
   </figure>
   <figure class="video-item">
-    <video controls playsinline preload="metadata" poster="../images/cases/santafe/poster-floor-steam-wash.jpg" width="1280" height="720">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-floor-steam-wash.jpg" width="1280" height="720">
       <source src="../images/cases/santafe/floor-steam-wash.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/floor-steam-wash.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
@@ -198,7 +198,7 @@
       <div style="height:18px"></div>
       <div class="video-grid video-grid--portrait">
   <figure class="video-item">
-    <video controls playsinline preload="metadata" poster="../images/cases/santafe/poster-evap-cleaning.jpg" width="560" height="996">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/santafe/poster-evap-cleaning.jpg" width="560" height="996">
       <source src="../images/cases/santafe/evap-cleaning.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/santafe/evap-cleaning.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
@@ -300,5 +300,27 @@
       </div>
     </div>
   </footer>
+  <script>
+    /* 시공 영상: 페이지에 보이는 동안 자동 반복 재생, 화면 밖으로 나가면 잠시 멈춰 데이터·발열을 아낍니다. */
+    (function () {
+      var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+      if (!vids.length) return;
+      function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
+      vids.forEach(function (v) {
+        v.__autoPause = false;
+        v.addEventListener('pause', function () { if (!v.__autoPause) v.__userPaused = true; });
+        v.addEventListener('play', function () { v.__userPaused = false; });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { if (!v.__userPaused) play(v); }
+          else if (!v.paused) { v.__autoPause = true; v.pause(); v.__autoPause = false; }
+        });
+      }, { rootMargin: '300px 0px', threshold: 0.01 });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
 </body>
 </html>

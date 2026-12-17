@@ -110,18 +110,18 @@
       <div class="section-head">
         <span class="eyebrow">Video</span>
         <h2>내시경 화면 속 세정 장면</h2>
-      <p>내시경 모니터 화면 속에서 세정액이 핀 사이로 분사되는 장면입니다. 재생 버튼을 눌러 시청하실 수 있습니다.</p>
+      <p>내시경 모니터 화면 속에서 세정액이 핀 사이로 분사되는 장면입니다. 페이지를 열면 영상이 바로 자동으로 반복 재생됩니다. 잠시 멈추려면 일시정지 버튼을 누르세요.</p>
       </div>
       <div class="video-grid video-grid--portrait">
   <figure class="video-item">
-    <video controls playsinline preload="metadata" poster="../images/cases/ray/poster-endoscope-spray-1.jpg" width="540" height="960">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/ray/poster-endoscope-spray-1.jpg" width="540" height="960">
       <source src="../images/cases/ray/endoscope-spray-1.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/ray/endoscope-spray-1.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
     <figcaption><strong>내시경 화면 속 세정액 분사</strong>내시경 모니터에 비친 세정 장면</figcaption>
   </figure>
   <figure class="video-item">
-    <video controls playsinline preload="metadata" poster="../images/cases/ray/poster-endoscope-spray-2.jpg" width="540" height="960">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../images/cases/ray/poster-endoscope-spray-2.jpg" width="540" height="960">
       <source src="../images/cases/ray/endoscope-spray-2.mp4" type="video/mp4">
       브라우저가 동영상을 지원하지 않으면 <a href="../images/cases/ray/endoscope-spray-2.mp4">동영상 파일</a>을 내려받아 주세요.
     </video>
@@ -223,5 +223,27 @@
       </div>
     </div>
   </footer>
+  <script>
+    /* 시공 영상: 페이지에 보이는 동안 자동 반복 재생, 화면 밖으로 나가면 잠시 멈춰 데이터·발열을 아낍니다. */
+    (function () {
+      var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+      if (!vids.length) return;
+      function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
+      vids.forEach(function (v) {
+        v.__autoPause = false;
+        v.addEventListener('pause', function () { if (!v.__autoPause) v.__userPaused = true; });
+        v.addEventListener('play', function () { v.__userPaused = false; });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { if (!v.__userPaused) play(v); }
+          else if (!v.paused) { v.__autoPause = true; v.pause(); v.__autoPause = false; }
+        });
+      }, { rootMargin: '300px 0px', threshold: 0.01 });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
 </body>
 </html>
