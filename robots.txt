@@ -1,0 +1,17 @@
+# 카크리닝마스터 홈페이지 robots.txt — AI 검색 크롤러 허용
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://ddalforyou-ctrl.github.io/car-cleaning-master/sitemap.xml
