@@ -210,9 +210,11 @@ img { max-width: 100%; }
   background: var(--gold-soft); border: 1px solid rgba(244, 180, 0, .45);
   border-radius: var(--radius); padding: 22px 24px;
 }
+.blog-box > div { min-width: 0; max-width: 100%; }
 .blog-box h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
 .blog-box p { font-size: 14px; color: var(--body); margin-top: 4px; }
-.blog-box .btn { padding: 12px 18px; font-size: 14.5px; border-radius: 12px; flex: none; }
+.blog-box .btn { padding: 12px 18px; font-size: 14.5px; border-radius: 12px; flex: none; white-space: normal; max-width: 100%; }
+.blog-box > div:last-child { max-width: 100%; }
 
 /* ===== Other cases ===== */
 .other-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
@@ -222,7 +224,7 @@ img { max-width: 100%; }
 .other-card span { padding: 9px 10px 11px; font-size: 13px; font-weight: 800; line-height: 1.35; color: var(--ink); }
 .other-card small { display: block; font-size: 11.5px; font-weight: 700; color: var(--gold-deep); margin-bottom: 2px; }
 .other-foot { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
-.other-foot .btn { padding: 12px 18px; font-size: 14.5px; border-radius: 12px; }
+.other-foot .btn { padding: 12px 18px; font-size: 14.5px; border-radius: 12px; white-space: normal; }
 
 /* ===== Cases index ===== */
 .list-hero {
@@ -309,10 +311,12 @@ img { max-width: 100%; }
   .video-item video { max-height: 440px; }
   .contact-inner { flex-direction: column; align-items: flex-start; }
   .contact-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
-  .contact-actions .btn { width: 100%; padding: 12px 8px; font-size: 13.5px; }
+  .contact-actions .btn { width: 100%; padding: 12px 8px; font-size: 13.5px; white-space: normal; }
   .contact-actions .btn:first-child { grid-column: 1 / -1; }
   .blog-box { padding: 18px 16px; }
   .blog-box .btn { width: 100%; }
+  .other-foot { display: grid; grid-template-columns: 1fr; }
+  .other-foot .btn { width: 100%; }
   .other-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .other-card span { font-size: 12.5px; }
   .case-grid { grid-template-columns: 1fr; gap: 16px; }
