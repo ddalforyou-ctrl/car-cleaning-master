@@ -14,6 +14,14 @@
   <title>일산 풍동 차량별 시공 사례 | 실내크리닝·내시경 방식 에바크리닝 | 카크리닝마스터</title>
   <meta name="description" content="카크리닝마스터 일산본점(고양 일산동구 풍동)의 차량별 실제 시공 사례. BMW 5시리즈 시트 탈거 실내크리닝·에바크리닝, 싼타페 1년 방치 복구, BMW 담배냄새 제거, 아반떼·레이 에바크리닝, 셀토스·QM6 실내크리닝 사진과 영상을 홈페이지에서 바로 확인하세요. 일산동구 전역 방문 상담 010-8872-8062.">
   <meta name="author" content="카크리닝마스터">
+  <!-- PWA: 홈 화면에 추가(앱 설치) -->
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/app-icon-192.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1628">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="카크리닝">
   <meta property="og:type" content="article">
   <meta property="og:title" content="일산 풍동 차량별 시공 사례 | 실내크리닝·내시경 방식 에바크리닝 | 카크리닝마스터">
   <meta property="og:description" content="차량별 실제 시공 사례 — 사진·영상으로 직접 확인하세요. 일산본점(고양 일산동구 풍동) 010-8872-8062.">
@@ -347,6 +355,14 @@
       window.addEventListener('hashchange', fromHash);
       fromHash();
     })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>

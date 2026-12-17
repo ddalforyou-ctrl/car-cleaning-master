@@ -15,6 +15,14 @@
   <meta name="description" content="카크리닝마스터는 내시경 방식 에바크리닝, 시트·카페트 탈거 습식 실내크리닝, 담배냄새·구토·곰팡이·음식물·침수차·반려동물·신생아 케어 특수세차, 찾아가는 출장 서비스 전문 업체입니다. 일산본점(고양시 일산동구)과 강서공항점(서울 강서구), 영업시간 09:00~20:00 연중무휴. 대표 전화 010-8872-8062.">
   <meta name="keywords" content="카크리닝마스터, 일산 에바크리닝, 강서구 실내크리닝, 김포공항 실내크리닝, 내시경 방식 에바크리닝, 시트 탈거 실내크리닝, 특수세차, 담배냄새 제거, 구토 냄새 제거, 곰팡이 냄새 제거, 침수차, 찾아가는 출장 서비스">
   <meta name="author" content="카크리닝마스터">
+  <!-- PWA: 홈 화면에 추가(앱 설치) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/app-icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1628">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="카크리닝">
   <meta name="naver-site-verification" content="8f08d103312b2c82d4fecd191a863e4c714592e9" />
   <meta property="og:type" content="website">
   <meta property="og:title" content="카크리닝마스터 | 자동차 실내크리닝·에바크리닝·특수세차 전문">
@@ -1193,5 +1201,13 @@
     })();
   </script>
 
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

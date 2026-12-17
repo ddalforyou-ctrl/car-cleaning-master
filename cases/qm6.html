@@ -14,6 +14,14 @@
   <title>일산 풍동 르노 QM6 시트 탈거 실내크리닝 | 카크리닝마스터</title>
   <meta name="description" content="르노 QM6 시트 탈거 실내크리닝. 바닥 석션부터 센터 콘솔·컵홀더·변속기 노브·안전벨트 앵커·도어트림 거품 세정과 마감까지 사진 10장으로 확인하세요. 고양 일산동구 풍동 일산본점 010-8872-8062.">
   <meta name="author" content="카크리닝마스터">
+  <!-- PWA: 홈 화면에 추가(앱 설치) -->
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/app-icon-192.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1628">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="카크리닝">
   <meta property="og:type" content="article">
   <meta property="og:title" content="일산 풍동 르노 QM6 시트 탈거 실내크리닝 | 카크리닝마스터">
   <meta property="og:description" content="르노 QM6 시트 탈거 실내크리닝. 바닥 석션부터 센터 콘솔·컵홀더·변속기 노브·안전벨트 앵커·도어트림 거품 세정과 마감까지 사진 10장으로 확인하세요. 고양 일산동구 풍동 일산본점 010-8872-8062.">
@@ -190,5 +198,13 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
