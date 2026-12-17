@@ -22,19 +22,31 @@
       {
         "@type": "LocalBusiness",
         "@id": "#localbusiness-ilsan",
-        "name": "카크리닝마스터 일산본점",
-        "alternateName": "카크리닝마스터",
+        "name": "카크리닝마스터",
+        "alternateName": "카크리닝마스터 일산본점",
+        "url": "https://ddalforyou-ctrl.github.io/car-cleaning-master/",
         "description": "내시경 방식 에바크리닝, 시트·카페트 탈거 습식 실내크리닝, 특수세차(담배냄새·구토·곰팡이·음식물·침수차·반려동물·신생아 케어), 찾아가는 출장 서비스 전문 업체입니다.",
         "telephone": "+82-10-8872-8062",
+        "openingHours": "Mo-Su 09:00-20:00",
         "priceRange": "₩₩",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "백마로 532 1층",
+          "streetAddress": "백마로 532 1층(풍동)",
           "addressLocality": "고양시 일산동구",
           "addressRegion": "경기도",
           "addressCountry": "KR"
         },
-        "areaServed": ["일산", "고양시"],
+        "areaServed": [
+          {"@type": "City", "name": "고양시 일산동구"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 풍동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 백석동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 마두동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 장항동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 정발산동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 중산동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 식사동"},
+          {"@type": "AdministrativeArea", "name": "고양시 일산동구 고봉동"}
+        ],
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -69,7 +81,6 @@
           "addressRegion": "서울특별시",
           "addressCountry": "KR"
         },
-        "areaServed": ["강서구", "김포공항"],
         "openingHoursSpecification": [{
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -621,6 +632,13 @@
       .case-banner-copy h2 { font-size: 21px; }
       .case-banner-arrow { width: 38px; height: 38px; }
     }
+
+    /* ===== 일산 지역 안내 ===== */
+    .region-guide { background: var(--bg); padding-top: 0; }
+    .region-guide-text { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 20px 24px; font-size: 15.5px; line-height: 1.7; color: var(--body); box-shadow: var(--shadow-sm); }
+    @media (max-width: 720px) {
+      .region-guide-text { padding: 16px 16px; font-size: 14.5px; }
+    }
   </style>
 </head>
 <body>
@@ -1014,6 +1032,18 @@
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== 일산 지역 안내 ===== -->
+  <section class="section region-guide" aria-labelledby="region-guide-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Area</span>
+        <h2 id="region-guide-title">일산 지역 안내</h2>
+        <p>일산본점 — 고양시 일산동구 백마로 532 1층(풍동) · 영업시간 09:00~20:00 · 전화 010-8872-8062</p>
+      </div>
+      <p class="region-guide-text">일산동구 전역(풍동·백석동·마두동·장항동·정발산동·중산동·식사동·고봉동 등)에서 실내크리닝·내시경 방식 에바크리닝·특수세차 방문 상담을 받습니다. 출장 가능 지역과 일정은 전화로 확인해 주세요.</p>
     </div>
   </section>
 

@@ -342,3 +342,16 @@ img { max-width: 100%; }
   .gallery { column-count: 1; }
   .other-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== 일산 지역 안내 ===== */
+.region-guide { background: var(--bg); padding: 44px 0; }
+.region-guide-head { margin-bottom: 12px; }
+.region-guide-head .eyebrow { color: var(--gold-deep); }
+.region-guide-head .eyebrow::before { background: var(--gold); }
+.region-guide-head h2 { font-size: clamp(21px, 2.6vw, 28px); font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin-top: 6px; }
+.region-guide-head p { margin-top: 8px; font-size: 14.5px; color: var(--body); }
+.region-guide-text { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 14px; padding: 16px 18px; font-size: 14.5px; line-height: 1.65; color: var(--body); box-shadow: var(--shadow-sm); }
+@media (max-width: 720px) {
+  .region-guide { padding: 36px 0; }
+  .region-guide-text { padding: 14px 15px; font-size: 14px; }
+}
