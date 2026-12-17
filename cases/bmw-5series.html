@@ -243,15 +243,17 @@
       function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
       vids.forEach(function (v) {
-        v.__autoPause = false;
-        v.addEventListener('pause', function () { if (!v.__autoPause) v.__userPaused = true; });
+        v.addEventListener('pause', function () {
+          if (v.__autoPause) { v.__autoPause = false; return; }  /* 화면 밖 자동 멈춤 */
+          v.__userPaused = true;                                 /* 사용자가 직접 멈춤 */
+        });
         v.addEventListener('play', function () { v.__userPaused = false; });
       });
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           var v = e.target;
           if (e.isIntersecting) { if (!v.__userPaused) play(v); }
-          else if (!v.paused) { v.__autoPause = true; v.pause(); v.__autoPause = false; }
+          else if (!v.paused) { v.__autoPause = true; v.pause(); }
         });
       }, { rootMargin: '300px 0px', threshold: 0.01 });
       vids.forEach(function (v) { io.observe(v); });
