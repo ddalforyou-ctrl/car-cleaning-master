@@ -1295,6 +1295,25 @@ h1,h2,h3{text-wrap:balance}
 }
 @media (max-width:860px){ .mbar__kakao .fbadge{width:18px;background:none} .mbar__kakao .fbadge svg{width:18px!important;height:18px!important} }
 
+/* v25 — 모바일 하단 바: 360~390px에서도 4개 버튼이 넘침·우측 잘림 없이 한 줄에 들어가도록 */
+@media (max-width:860px){
+  .mbar{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.95fr) minmax(0,.7fr);gap:6px;padding-left:10px;padding-right:10px}
+  .mbar a{min-width:0;padding:0 4px;gap:5px;font-size:clamp(12.5px,3.75vw,15px);white-space:nowrap}
+  .mbar svg,.mbar .fbadge{flex:none}
+}
+@media (max-width:400px){
+  .mbar{grid-template-columns:minmax(0,1.28fr) minmax(0,1.12fr) minmax(0,.96fr) minmax(0,.64fr);gap:5px;padding-left:8px;padding-right:8px}
+  .mbar a{padding:0 2px;gap:4px;font-size:clamp(12px,3.6vw,14px)}
+  .mbar .fbadge{width:18px;height:18px;border-radius:6px}
+  .mbar .fbadge svg{width:13px!important;height:13px!important}
+  .mbar .fbadge--blog svg{width:11px!important;height:11px!important}
+  .mbar svg{width:16px;height:16px}
+}
+@media (max-width:360px){
+  .mbar{gap:4px;padding-left:8px;padding-right:8px}
+  .mbar a{gap:3px;font-size:12.5px}
+}
+
 /* v24 — 도로 위 차량: 로고(검은 차체·흰 윤곽, 뒤 파랑·앞 빨강) 그대로 */
 .rc__shadow{fill:rgba(5,14,48,.3)}
 .rc__glass{fill:#232a38;stroke:#fff;stroke-width:.8;opacity:1}

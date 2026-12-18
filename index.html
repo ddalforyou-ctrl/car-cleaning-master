@@ -1476,6 +1476,25 @@ h1,h2,h3{text-wrap:balance}
 }
 @media (max-width:860px){ .mbar__kakao .fbadge{width:18px;background:none} .mbar__kakao .fbadge svg{width:18px!important;height:18px!important} }
 
+/* v25 — 모바일 하단 바: 360~390px에서도 4개 버튼이 넘침·우측 잘림 없이 한 줄에 들어가도록 */
+@media (max-width:860px){
+  .mbar{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.95fr) minmax(0,.7fr);gap:6px;padding-left:10px;padding-right:10px}
+  .mbar a{min-width:0;padding:0 4px;gap:5px;font-size:clamp(12.5px,3.75vw,15px);white-space:nowrap}
+  .mbar svg,.mbar .fbadge{flex:none}
+}
+@media (max-width:400px){
+  .mbar{grid-template-columns:minmax(0,1.28fr) minmax(0,1.12fr) minmax(0,.96fr) minmax(0,.64fr);gap:5px;padding-left:8px;padding-right:8px}
+  .mbar a{padding:0 2px;gap:4px;font-size:clamp(12px,3.6vw,14px)}
+  .mbar .fbadge{width:18px;height:18px;border-radius:6px}
+  .mbar .fbadge svg{width:13px!important;height:13px!important}
+  .mbar .fbadge--blog svg{width:11px!important;height:11px!important}
+  .mbar svg{width:16px;height:16px}
+}
+@media (max-width:360px){
+  .mbar{gap:4px;padding-left:8px;padding-right:8px}
+  .mbar a{gap:3px;font-size:12.5px}
+}
+
 /* v24 — 도로 위 차량: 로고(검은 차체·흰 윤곽, 뒤 파랑·앞 빨강) 그대로 */
 .rc__shadow{fill:rgba(5,14,48,.3)}
 .rc__glass{fill:#232a38;stroke:#fff;stroke-width:.8;opacity:1}
@@ -1998,25 +2017,11 @@ h1,h2,h3{text-wrap:balance}
         <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em></p><span>기아 올뉴 카니발</span><strong>시트 탈거 세정 후 실내 전경</strong></div>
         </a>
       </li>
-      <li class="shot reveal" data-cat="seat">
-        <a class="shot__link" href="cases/carnival.html" aria-label="기아 올뉴 카니발 스티어링 휠 거품 브러싱 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-carnival-wheel.jpg" alt="기아 올뉴 카니발 스티어링 휠 거품 브러싱 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em></p><span>기아 올뉴 카니발</span><strong>스티어링 휠 거품 브러싱</strong></div>
-        </a>
-      </li>
       <li class="shot reveal" data-cat="seat eva">
         <a class="shot__link" href="cases/bmw-5series.html" aria-label="BMW 5시리즈 F10 시트 탈거 실내크리닝 + 내시경 에바크리닝 사진 — 상세 사례 사진·영상 보기">
         <img src="images/home/hero-1.jpg" alt="BMW 5시리즈 F10 시트 탈거 실내크리닝 + 내시경 에바크리닝 사진" width="1400" height="1050" loading="lazy">
         <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
         <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em><em>에바크리닝</em></p><span>BMW 5시리즈 F10</span><strong>시트 탈거 실내크리닝 + 내시경 에바크리닝</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="seat">
-        <a class="shot__link" href="cases/bmw-5series.html" aria-label="BMW 5시리즈 F10 탈거한 시트 거품 세정 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-bmw5-seat-wash.jpg" alt="BMW 5시리즈 F10 탈거한 시트 거품 세정 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em></p><span>BMW 5시리즈 F10</span><strong>탈거한 시트 거품 세정</strong></div>
         </a>
       </li>
       <li class="shot reveal" data-cat="seat">
@@ -2027,24 +2032,10 @@ h1,h2,h3{text-wrap:balance}
         </a>
       </li>
       <li class="shot reveal" data-cat="seat">
-        <a class="shot__link" href="cases/seltos.html" aria-label="기아 셀토스 컵홀더·파킹 브레이크 틈새 브러싱 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-seltos-brush.jpg" alt="기아 셀토스 컵홀더·파킹 브레이크 틈새 브러싱 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em></p><span>기아 셀토스</span><strong>컵홀더·파킹 브레이크 틈새 브러싱</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="seat">
         <a class="shot__link" href="cases/qm6.html" aria-label="르노 QM6 시트 탈거 후 바닥 상태 (작업 전) 사진 — 상세 사례 사진·영상 보기">
         <img src="images/home/case-qm6-floor.jpg" alt="르노 QM6 시트 탈거 후 바닥 상태 (작업 전) 사진" width="960" height="720" loading="lazy">
         <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
         <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em></p><span>르노 QM6</span><strong>시트 탈거 후 바닥 상태 (작업 전)</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="seat">
-        <a class="shot__link" href="cases/qm6.html" aria-label="르노 QM6 기어 노브·콘솔 거품 세정 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-qm6-console.jpg" alt="르노 QM6 기어 노브·콘솔 거품 세정 사진" width="1050" height="1400" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>시트탈거</em></p><span>르노 QM6</span><strong>기어 노브·콘솔 거품 세정</strong></div>
         </a>
       </li>
       <li class="shot reveal" data-cat="eva">
@@ -2055,31 +2046,10 @@ h1,h2,h3{text-wrap:balance}
         </a>
       </li>
       <li class="shot reveal" data-cat="eva">
-        <a class="shot__link" href="cases/avante.html" aria-label="아반떼 MD 배출수 3단계 확인 (오염수 → 헹굼수 → 맑은 물) 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-avante-water.jpg" alt="아반떼 MD 배출수 3단계 확인 (오염수 → 헹굼수 → 맑은 물) 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>에바크리닝</em></p><span>아반떼 MD</span><strong>배출수 3단계 확인 (오염수 → 헹굼수 → 맑은 물)</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="eva">
         <a class="shot__link" href="cases/ray.html" aria-label="기아 레이 내시경으로 에바코어 핀·배관 확인 사진 — 상세 사례 사진·영상 보기">
         <img src="images/home/case-ray-eva.jpg" alt="기아 레이 내시경으로 에바코어 핀·배관 확인 사진" width="960" height="720" loading="lazy">
         <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
         <div class="shot__cap"><p class="shot__tags"><em>에바크리닝</em></p><span>기아 레이</span><strong>내시경으로 에바코어 핀·배관 확인</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="eva">
-        <a class="shot__link" href="cases/santafe.html" aria-label="싼타페 하이브리드 고전압 배선 보양 후 에바크리닝 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-santafe-hybrid-eva.jpg" alt="싼타페 하이브리드 고전압 배선 보양 후 에바크리닝 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>에바크리닝</em></p><span>싼타페 하이브리드</span><strong>고전압 배선 보양 후 에바크리닝</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="eva">
-        <a class="shot__link" href="cases/santafe.html" aria-label="싼타페 하이브리드 1·2·3차 폐수 비교 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-santafe-hybrid-water.jpg" alt="싼타페 하이브리드 1·2·3차 폐수 비교 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>에바크리닝</em></p><span>싼타페 하이브리드</span><strong>1·2·3차 폐수 비교</strong></div>
         </a>
       </li>
       <li class="shot reveal" data-cat="special">
@@ -2087,20 +2057,6 @@ h1,h2,h3{text-wrap:balance}
         <img src="images/home/hero-bg.jpg" alt="BMW 3시리즈 F30 담배냄새 제거 실내크리닝 사진" width="1200" height="900" loading="lazy">
         <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
         <div class="shot__cap"><p class="shot__tags"><em>특수세차·복구</em></p><span>BMW 3시리즈 F30</span><strong>담배냄새 제거 실내크리닝</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="special">
-        <a class="shot__link" href="cases/bmw.html" aria-label="BMW 3시리즈 F30 담배냄새 제거 · 스티어링 휠 거품 세정 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-bmw3-f30.jpg" alt="BMW 3시리즈 F30 담배냄새 제거 · 스티어링 휠 거품 세정 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>특수세차·복구</em></p><span>BMW 3시리즈 F30</span><strong>담배냄새 제거 · 스티어링 휠 거품 세정</strong></div>
-        </a>
-      </li>
-      <li class="shot reveal" data-cat="special seat">
-        <a class="shot__link" href="cases/santafe.html" aria-label="싼타페 · 1년 방치 입고 상태 — 시트 틈새 흙먼지 사진 — 상세 사례 사진·영상 보기">
-        <img src="images/home/case-bmw3-f30-wheel.jpg" alt="싼타페 · 1년 방치 입고 상태 — 시트 틈새 흙먼지 사진" width="960" height="720" loading="lazy">
-        <span class="shot__view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>사례 보기</span>
-        <div class="shot__cap"><p class="shot__tags"><em>특수세차·복구</em><em>시트탈거</em></p><span>싼타페 · 1년 방치</span><strong>입고 상태 — 시트 틈새 흙먼지</strong></div>
         </a>
       </li>
       <li class="shot reveal" data-cat="special seat">
