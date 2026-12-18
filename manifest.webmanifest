@@ -9,8 +9,8 @@
   "scope": "/car-cleaning-master/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1628",
-  "theme_color": "#0b1628",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "images/app-icon-192.png",
