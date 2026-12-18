@@ -45,7 +45,7 @@ figure{margin:0}
 .case-hero .eyebrow,.list-hero .eyebrow{color:#cfe0ff}
 
 .case-hero h1,.list-hero h1{color:#fff;font-size:clamp(29px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.16}
-.case-hero h1 .gold,.list-hero h1 .gold{background:linear-gradient(90deg,#dfe5ee 0%,#aab6c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.case-hero h1 .gold,.list-hero h1 .gold{background:linear-gradient(90deg,#e8f1ff 0%,#8cc4ff 60%,#7cc8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .case-lead,.list-hero p{margin-top:16px;color:rgba(255,255,255,.78);font-size:17px;max-width:580px}
 .case-lead strong,.list-hero p strong{color:#fff;font-weight:700}
 .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
