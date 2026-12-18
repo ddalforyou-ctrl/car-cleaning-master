@@ -201,6 +201,10 @@ figure{margin:0}
   .case-hero-actions{grid-template-columns:1fr}
   .case-hero-actions .btn:first-child{grid-column:auto}
 }
+@media (max-width:480px){
+  /* 휴대폰에서는 세로 영상을 한 칸에 크게 */
+  .video-grid--portrait{grid-template-columns:1fr}
+}
 @media (max-width:520px){
   .gallery{column-count:1}
 }
