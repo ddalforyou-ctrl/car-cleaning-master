@@ -67,6 +67,19 @@
 - [기아 셀토스 시트 탈거 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/seltos.html)
 - [르노 QM6 시트 탈거 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/qm6.html)
 
+## 키워드별 안내
+
+- [시트탈거 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/seat-removal.html): 시트를 탈거해 숨은 오염과 바닥 아래 오수까지 세정합니다. 경차 120,000원~, SUV 중형 250,000원~.
+- [시트탈거 세차](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/seat-removal-wash.html): 시트를 분해해 쿠션과 패브릭, 레일 틈까지 세척합니다.
+- [시트탈거 실내크리닝 가격](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/seat-removal-price.html): 경차 120,000원~, 준중형 150,000원~, SUV 소형 200,000원~, SUV 대형 350,000원~. 올인원 패키지 249,000원~.
+- [자동차 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-interior.html): 시트탈거 실내크리닝, 내시경 방식 에바크리닝, 특수세차를 차량 상태에 맞춰 안내합니다.
+- [차량 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/vehicle-interior.html): 경차·승용·SUV·수입차 등 차량 유형과 생활 패턴에 맞춰 안내합니다.
+- [실내세차](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/interior-wash.html): 차량 상태에 맞춰 시트탈거 실내크리닝, 내시경 방식 에바크리닝, 올인원 패키지로 안내합니다.
+- [자동차 냄새 제거](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-smell.html): 에어컨, 곰팡이, 담배, 구토 등 원인을 확인한 뒤 내시경 방식 에바크리닝과 시트 탈거 세정으로 작업합니다.
+- [차량 냄새 제거](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/vehicle-smell.html): 에어컨, 곰팡이, 담배, 구토 등 원인별로 작업 방법과 견적을 안내합니다.
+- [신생아 세차](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/newborn-wash.html): 아이가 타는 차량을 시트탈거 실내크리닝과 내시경 방식 에바크리닝으로 정리합니다. 올인원 패키지 249,000원~.
+- [신생아 출산 세차](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/newborn-birth.html): 출산 예정일 전후로 차량을 미리 정리합니다. 올인원 패키지 249,000원~.
+
 ## 자주 묻는 질문
 
 - **에바크리닝 비용이 얼마인가요?** 현대·기아 100,000원~, 삼성·쉐보레·쌍용 120,000원~, 수입차 130,000원~입니다. 정확한 견적은 010-8872-8062로 문의해 주세요.
