@@ -472,8 +472,12 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .ft__info strong{color:#fff;margin-right:6px}
 .ft__copy{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.42)}
 .ft__kw{margin-top:32px;font-size:13px}
-.ft__kw-t{color:#fff;font-weight:700;margin-bottom:10px}
-.ft__kw ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0}
+.ft__kw-t{color:#fff;font-weight:700;margin-bottom:14px}
+.ft__kw-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}
+.ft__kw-g{min-width:0}
+.ft__kw-h{color:rgba(255,255,255,.92);font-weight:700;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.ft__kw ul{display:flex;flex-direction:column;gap:5px;list-style:none;margin:0;padding:0}
+.ft__kw li{line-height:1.45}
 .ft__kw a{color:rgba(255,255,255,.62);text-decoration:none}
 .ft__kw a:hover,.ft__kw a:focus-visible{color:#fff;text-decoration:underline}
 
@@ -623,6 +627,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
    태블릿
    ========================================================= */
 @media (max-width:1120px){
+  .ft__kw-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hd__nav{gap:0}
   .hd__nav a{font-size:14.5px;padding:8px 9px}
   .hero__in{grid-template-columns:1fr;gap:48px;padding-top:56px}
@@ -745,6 +750,9 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 
   .ft{padding-bottom:calc(32px + 72px + env(safe-area-inset-bottom))}
   .ft__in{flex-direction:column;gap:24px}
+  .ft__kw-groups{grid-template-columns:1fr;gap:18px}
+  .ft__kw ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+  .ft__kw a{display:inline-block;padding:3px 0}
 
   .float{display:none}
   .bcard__area{margin:16px -20px -24px;padding:16px 20px 22px}
@@ -2485,18 +2493,100 @@ html.cp-modal-open{overflow:hidden;scrollbar-gutter:stable}
   </div>
   <nav class="wrap ft__kw" aria-label="키워드별 안내">
     <p class="ft__kw-t">키워드별 안내</p>
-    <ul>
-      <li><a href="keywords/seat-removal.html">시트탈거 실내크리닝</a></li>
-      <li><a href="keywords/seat-removal-wash.html">시트탈거 세차</a></li>
-      <li><a href="keywords/seat-removal-price.html">시트탈거 실내크리닝 가격</a></li>
-      <li><a href="keywords/car-interior.html">자동차 실내크리닝</a></li>
-      <li><a href="keywords/vehicle-interior.html">차량 실내크리닝</a></li>
-      <li><a href="keywords/interior-wash.html">실내세차</a></li>
-      <li><a href="keywords/car-smell.html">자동차 냄새 제거</a></li>
-      <li><a href="keywords/vehicle-smell.html">차량 냄새 제거</a></li>
-      <li><a href="keywords/newborn-wash.html">신생아 세차</a></li>
-      <li><a href="keywords/newborn-birth.html">신생아 출산 세차</a></li>
-    </ul>
+    <div class="ft__kw-groups">
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">실내크리닝·시트탈거</p>
+      <ul>
+        <li><a href="keywords/seat-removal.html">시트탈거 실내크리닝</a></li>
+        <li><a href="keywords/seat-removal-wash.html">시트탈거 세차</a></li>
+        <li><a href="keywords/seat-removal-price.html">시트탈거 실내크리닝 가격</a></li>
+        <li><a href="keywords/car-interior.html">자동차 실내크리닝</a></li>
+        <li><a href="keywords/vehicle-interior.html">차량 실내크리닝</a></li>
+        <li><a href="keywords/interior-wash.html">실내세차</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">냄새 제거·신생아 세차</p>
+      <ul>
+        <li><a href="keywords/car-smell.html">자동차 냄새 제거</a></li>
+        <li><a href="keywords/vehicle-smell.html">차량 냄새 제거</a></li>
+        <li><a href="keywords/newborn-wash.html">신생아 세차</a></li>
+        <li><a href="keywords/newborn-birth.html">신생아 출산 세차</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">지역별 안내</p>
+      <ul>
+        <li><a href="keywords/ilsan-eva.html">일산 에바크리닝</a></li>
+        <li><a href="keywords/goyang-eva.html">고양시 에바크리닝</a></li>
+        <li><a href="keywords/paju-interior.html">파주 자동차 실내세차</a></li>
+        <li><a href="keywords/gimpo-interior.html">김포 실내세차</a></li>
+        <li><a href="keywords/eunpyeong-eva.html">은평구 자동차 에바크리닝</a></li>
+        <li><a href="keywords/ilsan-ac-smell.html">일산 에어컨 냄새</a></li>
+        <li><a href="keywords/ilsan-special.html">일산 특수세차</a></li>
+        <li><a href="keywords/gangseo-eva.html">강서 에바크리닝</a></li>
+        <li><a href="keywords/gangseo-interior.html">강서구 실내크리닝</a></li>
+        <li><a href="keywords/gangseo-airport-interior.html">강서공항 실내크리닝</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">증상·특수세차</p>
+      <ul>
+        <li><a href="keywords/ac-smell.html">자동차 에어컨 냄새 제거</a></li>
+        <li><a href="keywords/tobacco-smell.html">차량 담배냄새 제거</a></li>
+        <li><a href="keywords/mold-smell.html">자동차 곰팡이 냄새 제거</a></li>
+        <li><a href="keywords/vomit-smell.html">차 안 구토 냄새 제거</a></li>
+        <li><a href="keywords/lime-scale.html">석회물 제거</a></li>
+        <li><a href="keywords/coffee-spill.html">자동차 커피·음료 흘림</a></li>
+        <li><a href="keywords/pet-car.html">반려동물 차량 냄새·털</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">서비스 안내</p>
+      <ul>
+        <li><a href="keywords/evaporator.html">에바포레이터 청소</a></li>
+        <li><a href="keywords/eva-price.html">에바크리닝 가격</a></li>
+        <li><a href="keywords/used-car.html">중고차 실내크리닝</a></li>
+        <li><a href="keywords/flood-car.html">자동차 침수 복구</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">동네별 안내</p>
+      <ul>
+        <li><a href="keywords/dong-pungdong.html">풍동 실내크리닝</a></li>
+        <li><a href="keywords/dong-baekseok.html">백석동 실내크리닝</a></li>
+        <li><a href="keywords/dong-madu.html">마두동 실내크리닝</a></li>
+        <li><a href="keywords/dong-janghang.html">장항동 실내크리닝</a></li>
+        <li><a href="keywords/dong-jeongbalsan.html">정발산동 실내크리닝</a></li>
+        <li><a href="keywords/dong-jungsan.html">중산동 실내크리닝</a></li>
+        <li><a href="keywords/dong-siksa.html">식사동 실내크리닝</a></li>
+        <li><a href="keywords/dong-gobong.html">고봉동 실내크리닝</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">차종별 안내</p>
+      <ul>
+        <li><a href="keywords/car-santafe.html">싼타페 실내크리닝</a></li>
+        <li><a href="keywords/car-bmw3.html">BMW 3시리즈 실내크리닝</a></li>
+        <li><a href="keywords/car-avante.html">아반떼 실내크리닝</a></li>
+        <li><a href="keywords/car-ray.html">레이 실내크리닝</a></li>
+        <li><a href="keywords/car-seltos.html">셀토스 실내크리닝</a></li>
+        <li><a href="keywords/car-qm6.html">QM6 실내크리닝</a></li>
+        <li><a href="keywords/car-bmw5.html">BMW 5시리즈 실내크리닝</a></li>
+        <li><a href="keywords/car-carnival.html">카니발 실내크리닝</a></li>
+        <li><a href="keywords/car-grandeur.html">그랜저 실내크리닝</a></li>
+        <li><a href="keywords/car-gv80.html">GV80 실내크리닝</a></li>
+      </ul>
+    </div>
+    <div class="ft__kw-g">
+      <p class="ft__kw-h">추천·후기</p>
+      <ul>
+        <li><a href="keywords/ilsan-interior-good.html">일산 실내크리닝 잘하는곳</a></li>
+        <li><a href="keywords/goyang-eva-review.html">고양시 에바크리닝 후기</a></li>
+        <li><a href="keywords/ilsan-newborn-review.html">일산 신생아 세차 후기</a></li>
+      </ul>
+    </div>
+    </div>
   </nav>
   <p class="wrap ft__copy">© 2026 카크리닝마스터. All rights reserved.</p>
 </footer>
