@@ -58,6 +58,7 @@
 ## 시공 사례
 
 - [차량별 시공 사례 전체](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/)
+- [올뉴 카니발 시트 탈거 실내크리닝 · 내시경 방식 에바크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/carnival-endoscope.html)
 - [신생아 출산 준비 · 올뉴 카니발 시트 탈거 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/carnival.html)
 - [BMW 5시리즈 F10 시트 탈거 실내크리닝·내시경 방식 에바크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/bmw-5series.html)
 - [싼타페 1년 방치 복구 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/santafe.html)
