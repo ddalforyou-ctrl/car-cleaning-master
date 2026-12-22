@@ -190,6 +190,8 @@
 - [QM6 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-qm6.html): QM6 실내크리닝은 시트를 전부 탈거해 바닥 안쪽 부스러기·먼지를 석션하고 콘솔·컵홀더·안전벨트 앵커·도어트림까지 세정합니다. SUV 중형 250,000원~. 르노 QM6 사례가 있습니다.
 - [BMW 5시리즈 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-bmw5.html): BMW 5시리즈 실내크리닝은 시트 탈거 실내크리닝·거품 세정·내시경 방식 에바크리닝을 진행합니다. F10 사례(사진 13장·영상 7개)가 있습니다. 준대형 170,000원~, 수입차 에바 130,000원~.
 - [카니발 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-carnival.html): 카니발 실내크리닝은 3열 시트와 2·3열 레일, 3열 수납공간까지 전 시트를 탈거해 세정합니다. 기아 올뉴 카니발 신생아 출산 준비 사례(사진 19장·영상 4개)가 있습니다.
+- [카니발 에바크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/carnival-eva.html): 카니발 에바크리닝은 앞좌석과 뒷좌석 블로워·덕트를 분해하고 내시경 방식으로 에바포레이터를 세척합니다. 올뉴 카니발 앞·뒤 블로워팬 분해 사례(CASE 09, 사진 10장·영상)가 있습니다. 내시경 방식 에바크리닝 현대·기아 100,000원~. 일산·고양·파주·김포·은평·강서 동 단위 방문·입고 안내.
+- [카니발 실내크리닝 전용 안내](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/carnival-interior.html): 카니발 실내크리닝은 2·3·4열 시트를 탈거해 시트 레일과 바닥 오염을 제거하고 거품 세정합니다. 올뉴 카니발 신생아 출산 준비 사례(사진 19장·영상 4개)와 CASE 09 사례가 있습니다. 일산·고양·파주·김포·은평·강서 동 단위 방문·입고 안내.
 - [그랜저 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-grandeur.html): 그랜저 실내크리닝은 준대형 세단 기준 시트탈거 실내크리닝 170,000원~, 내시경 방식 에바크리닝 100,000원~으로 안내합니다. 커피 흘림·장거리 주행 후 실내 정리 상담. 차종별 실제 사례는 블로그에서.
 - [GV80 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-gv80.html): GV80 실내크리닝은 대형 SUV 기준 시트탈거 실내크리닝 350,000원~, 올인원 패키지 249,000원~으로 안내합니다. 3열 등 시트 구성과 에바크리닝 제조사 구분은 상담 시 확인. 실제 사례는 블로그에서.
 - [쏘렌토 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/keywords/car-sorento.html): 쏘렌토 실내크리닝은 시트를 탈거해 2·3열 바닥과 트렁크까지 세정합니다. 쏘렌토 MQ4 시트탈거 작업과 에바크리닝 6회 반복 세척 사례가 있습니다. SUV 중형 250,000원~.
