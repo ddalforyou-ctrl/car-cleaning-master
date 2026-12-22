@@ -58,6 +58,7 @@
 ## 시공 사례
 
 - [차량별 시공 사례 전체](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/)
+- [화이트 포드 익스플로러 에바크리닝 · 블로워모터 탈거 세척 · 내시경 방식 에바포레이터 세척](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/explorer-eva.html)
 - [볼보 S90 D4 에바크리닝 · 블로워모터 분해 세척 · 내시경 방식 에바포레이터 세척](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/s90-eva.html)
 - [올뉴 카니발 시트 탈거 실내크리닝 · 내시경 방식 에바크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/carnival-endoscope.html)
 - [신생아 출산 준비 · 올뉴 카니발 시트 탈거 실내크리닝](https://ddalforyou-ctrl.github.io/car-cleaning-master/cases/carnival.html)
