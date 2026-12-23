@@ -2174,6 +2174,14 @@ html.qmodal-open{overflow:hidden}
   .qf__choice span{padding:0 10px;font-size:14px}
   .qf__cb-label{font-size:14px}
 }
+
+/* 2026-12-23 — 견적 폼을 홈 첫 화면 상단으로 이동하며 첫 뷰포트 여백만 다듬음 */
+#main > .qfs{padding-top:8px}
+@media (min-width:1024px){
+  #main > .qfs .qf__panel{padding-top:34px;padding-bottom:30px}
+  #main > .qfs .qf__form{gap:14px}
+  #main > .qfs .qf__textarea{min-height:80px}
+}
   </style>
 </head>
 <body>
@@ -2214,6 +2222,130 @@ html.qmodal-open{overflow:hidden}
 </header>
 
 <main id="main">
+
+<!-- ============ 무료 견적 신청 : 1분이면 신청 끝 (문자 전송) · 2026-12-23 홈 첫 화면 상단으로 이동 ============ -->
+<section class="qfs" id="quote" aria-labelledby="quoteTitle">
+  <div class="wrap">
+    <div class="qf reveal">
+      <div class="qf__box">
+        <div class="qf__aside">
+          <p class="kicker kicker--light"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg></b>FREE QUOTE</p>
+          <h2 class="qf__title" id="quoteTitle">무료 견적 신청<em>1분이면 신청 끝</em></h2>
+          <p class="qf__lead">남겨주시면 확인 후 빠르게 연락드립니다.</p>
+          <ul class="qf__points">
+            <li><span><b>일산본점 · 강서공항점 · 출장</b>원하시는 방식을 고르거나, 상담 후 결정하셔도 됩니다.</span></li>
+            <li><span><b>09:00–20:00 연중무휴</b>접수 내용을 확인하고 빠르게 연락드립니다.</span></li>
+            <li><span><b>전화 · 카카오톡 상담</b>급하신 경우 바로 문의하실 수 있습니다.</span></li>
+          </ul>
+          <div class="qf__cta">
+            <a class="btn btn--white" href="tel:01088728062"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>전화 상담</a>
+            <a class="btn btn--ghost-w" href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg>카카오톡</a>
+          </div>
+        </div>
+
+        <div class="qf__panel">
+          <form class="qf__form" id="quoteForm" novalidate>
+            <div class="qf__field" role="radiogroup" aria-labelledby="qfBranchLabel">
+              <p class="qf__label" id="qfBranchLabel">희망 지점 <span class="qf__tag qf__tag--opt">선택</span></p>
+              <div class="qf__choices">
+                <label class="qf__choice"><input type="radio" name="branch" value="일산본점"><span>일산본점</span></label>
+                <label class="qf__choice"><input type="radio" name="branch" value="강서공항점"><span>강서공항점</span></label>
+                <label class="qf__choice"><input type="radio" name="branch" value="출장 요청" aria-controls="qfRegionWrap"><span>출장 요청</span></label>
+                <label class="qf__choice"><input type="radio" name="branch" value="상담 후 결정" checked><span>상담 후 결정</span></label>
+              </div>
+            </div>
+
+            <div class="qf__field qf__region" id="qfRegionWrap" hidden>
+              <div class="qf__region-grid">
+                <div class="qf__field">
+                  <label class="qf__label" for="qfRegion">출장 지역 (시·구) <span class="qf__tag">필수</span></label>
+                  <select class="qf__select is-empty" id="qfRegion" name="region" aria-describedby="err-region">
+                    <option value="" selected disabled>시·구를 선택해 주세요</option>
+                    <option value="고양시 일산동구">고양시 일산동구</option>
+                    <option value="고양시 일산서구">고양시 일산서구</option>
+                    <option value="고양시 덕양구">고양시 덕양구</option>
+                    <option value="파주시">파주시</option>
+                    <option value="김포시">김포시</option>
+                    <option value="서울 강서구">서울 강서구</option>
+                    <option value="서울 양천구">서울 양천구</option>
+                    <option value="서울 은평구">서울 은평구</option>
+                    <option value="서울 마포구">서울 마포구</option>
+                    <option value="서울 구로구">서울 구로구</option>
+                    <option value="부천시">부천시</option>
+                    <option value="기타 지역">기타 지역</option>
+                  </select>
+                  <p class="qf__err" id="err-region" data-err-for="region" role="alert" hidden></p>
+                </div>
+                <div class="qf__field">
+                  <label class="qf__label" for="qfDong">동 이름 <span class="qf__tag">필수</span></label>
+                  <input class="qf__input" id="qfDong" name="dong" type="text" autocomplete="off" placeholder="예: 풍동, 마곡동, 운정동" maxlength="20" required aria-describedby="qfRegionHint err-dong">
+                  <p class="qf__err" id="err-dong" data-err-for="dong" role="alert" hidden></p>
+                </div>
+              </div>
+              <p class="qf__hint" id="qfRegionHint">상세 주소는 받지 않아요. 동까지만 적어 주세요.</p>
+            </div>
+
+            <div class="qf__row">
+              <div class="qf__field">
+                <label class="qf__label" for="qfName">이름 <span class="qf__tag">필수</span></label>
+                <input class="qf__input" id="qfName" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" maxlength="30" required aria-describedby="err-name">
+                <p class="qf__err" id="err-name" data-err-for="name" role="alert" hidden></p>
+              </div>
+              <div class="qf__field">
+                <label class="qf__label" for="qfPhone">연락처 <span class="qf__tag">필수</span></label>
+                <input class="qf__input" id="qfPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010-0000-0000" maxlength="13" required aria-describedby="err-phone">
+                <p class="qf__err" id="err-phone" data-err-for="phone" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="qf__field">
+              <label class="qf__label" for="qfCar">차종 <span class="qf__tag">필수</span></label>
+              <input class="qf__input" id="qfCar" name="car" type="text" autocomplete="off" placeholder="예: 쏘렌토, 카니발, G80" maxlength="40" required aria-describedby="err-car">
+              <p class="qf__err" id="err-car" data-err-for="car" role="alert" hidden></p>
+            </div>
+
+            <div class="qf__field">
+              <label class="qf__label" for="qfService">희망 서비스 <span class="qf__tag">필수</span></label>
+              <select class="qf__select" id="qfService" name="service" required aria-describedby="err-service">
+                <option value="" selected disabled>원하시는 서비스를 선택해 주세요</option>
+                <option value="실내크리닝(시트탈거)">실내크리닝(시트탈거)</option>
+                <option value="에바크리닝(내시경 방식)">에바크리닝(내시경 방식)</option>
+                <option value="특수세차(곰팡이·담배·석회물 등)">특수세차(곰팡이·담배·석회물 등)</option>
+                <option value="신생아·출산 세차">신생아·출산 세차</option>
+                <option value="중고차 실내크리닝">중고차 실내크리닝</option>
+                <option value="기타 상담">기타 상담</option>
+              </select>
+              <p class="qf__err" id="err-service" data-err-for="service" role="alert" hidden></p>
+            </div>
+
+            <div class="qf__field">
+              <label class="qf__label" for="qfMemo">증상·메모 <span class="qf__tag qf__tag--opt">선택</span></label>
+              <textarea class="qf__textarea" id="qfMemo" name="memo" rows="2" maxlength="300" placeholder="예: 커피 흘림, 에어컨 쉰내"></textarea>
+            </div>
+
+            <div class="qf__field">
+              <div class="qf__agree" id="qfAgreeRow">
+                <input class="qf__cb" id="qfAgree" name="agree" type="checkbox" required aria-describedby="err-agree">
+                <label class="qf__cb-label" for="qfAgree">개인정보 수집·이용에 동의합니다</label>
+                <button class="qf__view" type="button" data-privacy-open aria-haspopup="dialog">보기</button>
+              </div>
+              <p class="qf__err" id="err-agree" data-err-for="agree" role="alert" hidden></p>
+            </div>
+
+            <p class="qf__err" id="err-send" role="alert" hidden></p>
+            <button class="btn btn--blue qf__submit" type="submit" id="qfSubmit">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3.5L10.2 14.3M21 3.5l-6.6 17-4.2-6.2-6.2-4.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="qfSubmitLabel">문자로 견적 신청하기</span>
+            </button>
+            <p class="qf__subnote">버튼을 누르면 문자 앱이 열리며 내용이 자동으로 채워집니다.<br>급하신 경우 바로 <a href="tel:01088728062">전화</a>·<a href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer">카카오톡</a>으로 문의하실 수 있습니다.</p>
+            <a id="quoteSmsLaunch" hidden aria-hidden="true" tabindex="-1"></a>
+            <p class="qf__sr" id="quoteStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ 히어로 : 밝은 좌우 분할 ============ -->
 <section class="hero">
@@ -2543,129 +2675,6 @@ html.qmodal-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ============ 무료 견적 신청 : 1분이면 신청 끝 (문자 전송) ============ -->
-<section class="qfs" id="quote" aria-labelledby="quoteTitle">
-  <div class="wrap">
-    <div class="qf reveal">
-      <div class="qf__box">
-        <div class="qf__aside">
-          <p class="kicker kicker--light"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg></b>FREE QUOTE</p>
-          <h2 class="qf__title" id="quoteTitle">무료 견적 신청<em>1분이면 신청 끝</em></h2>
-          <p class="qf__lead">남겨주시면 확인 후 빠르게 연락드립니다.</p>
-          <ul class="qf__points">
-            <li><span><b>일산본점 · 강서공항점 · 출장</b>원하시는 방식을 고르거나, 상담 후 결정하셔도 됩니다.</span></li>
-            <li><span><b>09:00–20:00 연중무휴</b>접수 내용을 확인하고 빠르게 연락드립니다.</span></li>
-            <li><span><b>전화 · 카카오톡 상담</b>급하신 경우 바로 문의하실 수 있습니다.</span></li>
-          </ul>
-          <div class="qf__cta">
-            <a class="btn btn--white" href="tel:01088728062"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>전화 상담</a>
-            <a class="btn btn--ghost-w" href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg>카카오톡</a>
-          </div>
-        </div>
-
-        <div class="qf__panel">
-          <form class="qf__form" id="quoteForm" novalidate>
-            <div class="qf__field" role="radiogroup" aria-labelledby="qfBranchLabel">
-              <p class="qf__label" id="qfBranchLabel">희망 지점 <span class="qf__tag qf__tag--opt">선택</span></p>
-              <div class="qf__choices">
-                <label class="qf__choice"><input type="radio" name="branch" value="일산본점"><span>일산본점</span></label>
-                <label class="qf__choice"><input type="radio" name="branch" value="강서공항점"><span>강서공항점</span></label>
-                <label class="qf__choice"><input type="radio" name="branch" value="출장 요청" aria-controls="qfRegionWrap"><span>출장 요청</span></label>
-                <label class="qf__choice"><input type="radio" name="branch" value="상담 후 결정" checked><span>상담 후 결정</span></label>
-              </div>
-            </div>
-
-            <div class="qf__field qf__region" id="qfRegionWrap" hidden>
-              <div class="qf__region-grid">
-                <div class="qf__field">
-                  <label class="qf__label" for="qfRegion">출장 지역 (시·구) <span class="qf__tag">필수</span></label>
-                  <select class="qf__select is-empty" id="qfRegion" name="region" aria-describedby="err-region">
-                    <option value="" selected disabled>시·구를 선택해 주세요</option>
-                    <option value="고양시 일산동구">고양시 일산동구</option>
-                    <option value="고양시 일산서구">고양시 일산서구</option>
-                    <option value="고양시 덕양구">고양시 덕양구</option>
-                    <option value="파주시">파주시</option>
-                    <option value="김포시">김포시</option>
-                    <option value="서울 강서구">서울 강서구</option>
-                    <option value="서울 양천구">서울 양천구</option>
-                    <option value="서울 은평구">서울 은평구</option>
-                    <option value="서울 마포구">서울 마포구</option>
-                    <option value="서울 구로구">서울 구로구</option>
-                    <option value="부천시">부천시</option>
-                    <option value="기타 지역">기타 지역</option>
-                  </select>
-                  <p class="qf__err" id="err-region" data-err-for="region" role="alert" hidden></p>
-                </div>
-                <div class="qf__field">
-                  <label class="qf__label" for="qfDong">동 이름 <span class="qf__tag">필수</span></label>
-                  <input class="qf__input" id="qfDong" name="dong" type="text" autocomplete="off" placeholder="예: 풍동, 마곡동, 운정동" maxlength="20" required aria-describedby="qfRegionHint err-dong">
-                  <p class="qf__err" id="err-dong" data-err-for="dong" role="alert" hidden></p>
-                </div>
-              </div>
-              <p class="qf__hint" id="qfRegionHint">상세 주소는 받지 않아요. 동까지만 적어 주세요.</p>
-            </div>
-
-            <div class="qf__row">
-              <div class="qf__field">
-                <label class="qf__label" for="qfName">이름 <span class="qf__tag">필수</span></label>
-                <input class="qf__input" id="qfName" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" maxlength="30" required aria-describedby="err-name">
-                <p class="qf__err" id="err-name" data-err-for="name" role="alert" hidden></p>
-              </div>
-              <div class="qf__field">
-                <label class="qf__label" for="qfPhone">연락처 <span class="qf__tag">필수</span></label>
-                <input class="qf__input" id="qfPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010-0000-0000" maxlength="13" required aria-describedby="err-phone">
-                <p class="qf__err" id="err-phone" data-err-for="phone" role="alert" hidden></p>
-              </div>
-            </div>
-
-            <div class="qf__field">
-              <label class="qf__label" for="qfCar">차종 <span class="qf__tag">필수</span></label>
-              <input class="qf__input" id="qfCar" name="car" type="text" autocomplete="off" placeholder="예: 쏘렌토, 카니발, G80" maxlength="40" required aria-describedby="err-car">
-              <p class="qf__err" id="err-car" data-err-for="car" role="alert" hidden></p>
-            </div>
-
-            <div class="qf__field">
-              <label class="qf__label" for="qfService">희망 서비스 <span class="qf__tag">필수</span></label>
-              <select class="qf__select" id="qfService" name="service" required aria-describedby="err-service">
-                <option value="" selected disabled>원하시는 서비스를 선택해 주세요</option>
-                <option value="실내크리닝(시트탈거)">실내크리닝(시트탈거)</option>
-                <option value="에바크리닝(내시경 방식)">에바크리닝(내시경 방식)</option>
-                <option value="특수세차(곰팡이·담배·석회물 등)">특수세차(곰팡이·담배·석회물 등)</option>
-                <option value="신생아·출산 세차">신생아·출산 세차</option>
-                <option value="중고차 실내크리닝">중고차 실내크리닝</option>
-                <option value="기타 상담">기타 상담</option>
-              </select>
-              <p class="qf__err" id="err-service" data-err-for="service" role="alert" hidden></p>
-            </div>
-
-            <div class="qf__field">
-              <label class="qf__label" for="qfMemo">증상·메모 <span class="qf__tag qf__tag--opt">선택</span></label>
-              <textarea class="qf__textarea" id="qfMemo" name="memo" rows="2" maxlength="300" placeholder="예: 커피 흘림, 에어컨 쉰내"></textarea>
-            </div>
-
-            <div class="qf__field">
-              <div class="qf__agree" id="qfAgreeRow">
-                <input class="qf__cb" id="qfAgree" name="agree" type="checkbox" required aria-describedby="err-agree">
-                <label class="qf__cb-label" for="qfAgree">개인정보 수집·이용에 동의합니다</label>
-                <button class="qf__view" type="button" data-privacy-open aria-haspopup="dialog">보기</button>
-              </div>
-              <p class="qf__err" id="err-agree" data-err-for="agree" role="alert" hidden></p>
-            </div>
-
-            <p class="qf__err" id="err-send" role="alert" hidden></p>
-            <button class="btn btn--blue qf__submit" type="submit" id="qfSubmit">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3.5L10.2 14.3M21 3.5l-6.6 17-4.2-6.2-6.2-4.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="qfSubmitLabel">문자로 견적 신청하기</span>
-            </button>
-            <p class="qf__subnote">버튼을 누르면 문자 앱이 열리며 내용이 자동으로 채워집니다.<br>급하신 경우 바로 <a href="tel:01088728062">전화</a>·<a href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer">카카오톡</a>으로 문의하실 수 있습니다.</p>
-            <a id="quoteSmsLaunch" hidden aria-hidden="true" tabindex="-1"></a>
-            <p class="qf__sr" id="quoteStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ 리뷰 10,000원 할인 쿠폰 ============ -->
 <section class="cpn" id="coupon" aria-labelledby="cpnTitle">
