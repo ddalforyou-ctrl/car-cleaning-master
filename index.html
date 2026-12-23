@@ -2208,6 +2208,143 @@ html.qmodal-open{overflow:hidden}
   .qf-hide{min-height:44px;padding:0 14px 0 11px;font-size:13.5px}
   .qf-mini__btn{min-height:44px;padding:0 16px;font-size:13.5px}
 }
+
+/* =========================================================
+   2026-12-23 — 메인 리뉴얼: 히어로 전·후 비교 카드 분리 · 4칸 지점/영업시간 카드 · 01 SERVICES
+   ========================================================= */
+
+/* ---- 히어로: 전·후 비교 카드 ---- */
+.ba{z-index:3}
+.ba figcaption{left:8px;right:8px;bottom:8px;padding:7px 10px;font-size:12px;line-height:1.2;gap:8px;border-radius:10px;white-space:nowrap}
+.ba figcaption span{display:none;font-size:11.5px;font-weight:800;color:var(--blue-ink);letter-spacing:-.01em}
+
+@media (max-width:1120px){
+  /* 한 줄(1열) 히어로에서는 비교 카드를 슬라이드 위가 아니라 아래 별도 카드로 분리 */
+  .hero__visual{padding:0;max-width:640px;margin-inline:auto;width:100%}
+  .hero__photo{border-radius:24px}
+  .ba{position:relative;left:auto;bottom:auto;width:100%;max-width:none;min-width:0;aspect-ratio:16/10;margin-top:14px;
+      border:4px solid #fff;border-radius:20px;box-shadow:0 24px 48px -22px rgba(0,0,0,.55);background:#0a1650}
+  .ba__img{object-position:center 56%}
+  .ba__lbl{top:12px;font-size:11.5px;padding:5px 10px;letter-spacing:.08em}
+  .ba__lbl--l{left:12px}
+  .ba__lbl--r{right:12px}
+  .ba__knob{width:44px;height:44px;margin:-22px 0 0 -22px;background-size:44px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .ba figcaption{left:10px;right:10px;bottom:10px;padding:8px 12px;font-size:13px}
+  .ba figcaption span{display:inline}
+}
+@media (max-width:860px){
+  .hero__visual{padding:0}
+  .hero__photo{aspect-ratio:16/10;border-radius:20px}
+  .ba{aspect-ratio:16/10;margin-top:12px;border-width:3px;border-radius:16px}
+  .ba figcaption{font-size:12.5px;padding:8px 10px}
+  .ba figcaption span{font-size:11px}
+}
+
+/* ---- 4칸 지점·영업시간 안내 카드 ---- */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;margin:0 0 -6px;background:none;border:0;border-radius:0;box-shadow:none;
+  transform:translateY(34px);position:relative;z-index:2;overflow:visible;color:var(--text)}
+.facts::before,.facts::after{display:none}
+.facts > li,.facts > li:nth-child(n){display:flex;padding:0;min-width:0;border:0!important;background:none;box-shadow:none}
+.facts__link{position:relative;display:flex;flex-direction:column;align-items:flex-start;flex:1;width:100%;min-width:0;padding:18px 18px 18px 22px;border-radius:18px;color:var(--text);text-decoration:none;overflow:hidden;
+  background:radial-gradient(200px 120px at 100% 0%,rgba(20,64,200,.13),transparent 72%),linear-gradient(180deg,#ffffff 0%,#f2f7ff 100%);
+  border:1px solid rgba(11,37,128,.16);
+  box-shadow:0 20px 38px -24px rgba(5,14,48,.6),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+  -webkit-tap-highlight-color:transparent}
+.facts__link::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#1440c8 0%,#0b2580 100%)}
+.facts__link::after{content:"";position:absolute;right:-40px;top:-40px;width:110px;height:110px;border-radius:50%;border:18px solid rgba(20,64,200,.06);pointer-events:none}
+.facts__link:hover,.facts__link:focus-visible{transform:translateY(-3px);border-color:rgba(20,64,200,.5);box-shadow:0 26px 44px -22px rgba(5,14,48,.65),0 0 0 3px rgba(20,64,200,.12)}
+.facts__link:active{transform:translateY(-1px) scale(.995)}
+.facts__link:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.facts__top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:14px}
+.facts .facts__ic{flex:none;width:44px;height:44px;border-radius:14px;border:1.5px solid transparent;
+  background:linear-gradient(145deg,#1a4fd8,#0b2580) padding-box,var(--chrome) border-box;
+  box-shadow:0 10px 18px -10px rgba(11,37,128,.8)}
+.facts .facts__ic svg{width:22px;height:22px}
+.facts .facts__badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--deep);
+  background:linear-gradient(180deg,#eef4ff 0%,#dbe8ff 100%);border:1px solid #b9cff5;box-shadow:0 4px 10px -6px rgba(11,37,128,.4)}
+.facts .facts__badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.facts .facts__label{position:relative;z-index:1;font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:.01em;color:var(--blue-ink)}
+.facts strong{position:relative;z-index:1;display:block;font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.025em;color:var(--ink);margin-top:2px;word-break:keep-all}
+.facts em{position:relative;z-index:1;display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:1px;word-break:keep-all}
+.facts__go{position:absolute;right:14px;bottom:14px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #c3d2e8;color:var(--blue-ink);
+  box-shadow:0 6px 12px -8px rgba(11,37,128,.5);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.facts__go svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.facts__link:hover .facts__go,.facts__link:focus-visible .facts__go{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateX(2px)}
+
+@media (max-width:1120px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (max-width:860px){
+  .facts{gap:10px;transform:translateY(18px);margin-bottom:-6px}
+  .facts__link{padding:13px 12px 13px 16px;border-radius:15px}
+  .facts__link::before{width:4px}
+  .facts__top{margin-bottom:9px;gap:6px}
+  .facts .facts__ic{width:34px;height:34px;border-radius:11px}
+  .facts .facts__ic svg{width:17px;height:17px}
+  .facts .facts__badge{font-size:10.5px;padding:4px 8px}
+  .facts .facts__label{font-size:11.5px}
+  .facts strong{font-size:15px;letter-spacing:-.02em}
+  .facts em{font-size:11.5px;line-height:1.35}
+  .facts__go{right:8px;bottom:8px;width:22px;height:22px}
+  .facts__go svg{width:11px;height:11px}
+}
+
+/* ---- 01 SERVICES: 카드 태그·칩·가격·버튼 ---- */
+.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:20px}
+.bento__card,.bento__card--feature,.bento__card--wide{min-height:0}
+.bento__body,.bento__card--feature .bento__body,.bento__card--wide .bento__body{padding:24px 24px 24px 28px;justify-content:flex-start}
+.bento__tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;line-height:1;padding:6px 11px;margin-bottom:12px;letter-spacing:.01em;border-radius:999px}
+.bento__tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.bento__card:not(.bento__card--feature) .bento__tag{background:var(--grad);color:#fff;box-shadow:0 8px 16px -10px rgba(11,37,128,.7)}
+.bento__card:not(.bento__card--feature) .bento__tag::before{background:#9fd0ff}
+.bento__body h3,.bento__card--feature h3{font-size:23px;line-height:1.25;letter-spacing:-.03em;margin-bottom:8px}
+.bento__body p.bento__desc{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow:visible;margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--muted)}
+.bento__card--feature .bento__body p.bento__desc{color:rgba(255,255,255,.9)}
+.bento__chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.bento__chips li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.25;color:var(--deep);background:var(--sky);border:1px solid #b9cff5;white-space:nowrap}
+.bento__chips li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.bento__card--feature .bento__chips li{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32)}
+.bento__card--feature .bento__chips li::before{background:#9fd0ff}
+.bento__price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+.bento__price span{flex:0 0 auto;font-size:13px;font-weight:700}
+.bento__price strong{flex:0 0 auto;font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.bento__act{display:flex;gap:8px;margin-top:14px}
+.bento__btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s,transform .2s,filter .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.bento__btn b{font-weight:800}
+.bento__btn--more{background:var(--grad);color:#fff;box-shadow:0 10px 20px -12px rgba(11,37,128,.7)}
+.bento__btn--more:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.bento__btn--call{flex:0 0 auto;background:#fff;color:var(--deep);border:1.5px solid #c3d2e8}
+.bento__btn--call:hover{border-color:var(--blue);color:var(--blue-ink)}
+.bento__btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bento__card--feature .bento__btn--more{background:#fff;color:var(--deep);box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.bento__card--feature .bento__btn--call{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45)}
+.bento__card--feature .bento__btn--call:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+
+/* PC(1121~1439px)에서는 오른쪽 떠 있는 빠른 메뉴가 전문 분야 카드를 가리지 않게 */
+@media (min-width:1121px) and (max-width:1439px){
+  #services .bento{margin-right:80px}
+  .hero .facts{margin-right:80px}
+}
+@media (max-width:860px){
+  .bento{display:grid;grid-template-columns:1fr;gap:14px}
+  .bento__card,.bento__card--feature,.bento__card--wide{flex-direction:column;min-height:0;padding:8px;border-radius:18px}
+  .bento__card .bento__img,.bento__card--feature .bento__img,.bento__card--wide .bento__img{flex:none;width:100%;aspect-ratio:4/3;border-radius:12px}
+  .bento__body,.bento__card--feature .bento__body,.bento__card--wide .bento__body{padding:16px 10px 8px}
+  .bento__body h3,.bento__card--feature h3{font-size:20px;margin-bottom:6px}
+  .bento__body p.bento__desc,.bento__card--feature .bento__body p.bento__desc{font-size:14.5px;line-height:1.6;margin-bottom:12px}
+  .bento__chips li{font-size:12px;padding:5px 9px}
+  .bento__price{padding-top:14px;gap:8px}
+  .bento__price span{font-size:12.5px}
+  .bento__price strong,.bento__card--feature .bento__price strong{font-size:19px}
+  .bento__act{margin-top:12px}
+  .bento__btn{min-height:46px;font-size:14.5px}
+}
+/* 태블릿(641~860px)은 2열, 휴대폰은 1열 와이드 카드 */
+@media (min-width:641px) and (max-width:860px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
   </style>
 </head>
 <body>
@@ -2432,10 +2569,40 @@ html.qmodal-open{overflow:hidden}
 
   <div class="wrap">
     <ul class="facts">
-      <li><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></i><div><span>영업시간</span><strong>09:00 – 20:00</strong><em>연중무휴</em></div></li>
-      <li><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i><div><span>본점</span><strong>일산본점</strong><em>고양시 일산동구 풍동</em></div></li>
-      <li><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4c.8-.8 2.2-.8 2.5 0 .3.4.2 1.3-.5 2l-4 4 .5 8L13.5 21l-2.5-7.5"/></svg></i><div><span>지점</span><strong>강서공항점</strong><em>서울 강서구 하늘길</em></div></li>
-      <li><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5"/><path d="M4 12h16v4.5H4z"/><circle cx="7.5" cy="14.2" r=".6"/><circle cx="16.5" cy="14.2" r=".6"/><path d="M6.5 16.5V19M17.5 16.5V19"/></svg></i><div><span>출장 · 픽업</span><strong>찾아가는 출장 서비스</strong><em>파주 · 김포 · 은평</em></div></li>
+      <li>
+        <a class="facts__link" href="tel:01088728062" aria-label="영업시간 09:00–20:00 연중무휴 — 전화 상담">
+          <span class="facts__top"><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></i><span class="facts__badge">연중무휴</span></span>
+          <span class="facts__label">영업시간</span>
+          <strong>09:00 – 20:00</strong>
+          <span class="facts__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="facts__link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EB%B0%B1%EB%A7%88%EB%A1%9C%20532" target="_blank" rel="noopener noreferrer" aria-label="일산본점 — 고양시 일산동구 풍동 — 네이버 지도에서 길찾기">
+          <span class="facts__top"><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i><span class="facts__badge">본점</span></span>
+          <strong>일산본점</strong>
+          <em>고양시 일산동구 풍동</em>
+          <span class="facts__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="facts__link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%ED%95%98%EB%8A%98%EA%B8%B8%20233" target="_blank" rel="noopener noreferrer" aria-label="강서공항점 — 서울 강서구 하늘길 — 네이버 지도에서 길찾기">
+          <span class="facts__top"><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4c.8-.8 2.2-.8 2.5 0 .3.4.2 1.3-.5 2l-4 4 .5 8L13.5 21l-2.5-7.5"/></svg></i><span class="facts__badge">공항점</span></span>
+          <span class="facts__label">지점</span>
+          <strong>강서공항점</strong>
+          <em>서울 강서구 하늘길</em>
+          <span class="facts__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="facts__link" href="#quote" aria-label="출장 · 픽업 — 찾아가는 출장 서비스 — 무료 견적 신청으로 이동">
+          <span class="facts__top"><i class="facts__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5"/><path d="M4 12h16v4.5H4z"/><circle cx="7.5" cy="14.2" r=".6"/><circle cx="16.5" cy="14.2" r=".6"/><path d="M6.5 16.5V19M17.5 16.5V19"/></svg></i><span class="facts__badge">당일 상담</span></span>
+          <span class="facts__label">출장 · 픽업</span>
+          <strong>찾아가는 출장 서비스</strong>
+          <em>파주 · 김포 · 은평</em>
+          <span class="facts__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
     </ul>
   </div>
 </section>
@@ -2452,35 +2619,57 @@ html.qmodal-open{overflow:hidden}
       <article class="bento__card bento__card--feature reveal">
         <div class="bento__img"><img src="images/home/svc-eva.jpg" alt="내시경 방식 에바크리닝 작업 사진" width="635" height="476" loading="lazy"></div>
         <div class="bento__body">
-          <span class="bento__tag">대표 서비스</span>
+          <span class="bento__tag">BEST · 대표</span>
           <h3>내시경 방식 에바크리닝</h3>
-          <p>내시경으로 에바포레이터 상태를 직접 확인하며 세척하고, 블로우모터까지 탈거해 세척합니다.</p>
+          <p class="bento__desc">내시경으로 에바포레이터 상태를 직접 확인하며 세척하고, 블로우모터까지 탈거해 세척합니다.</p>
+          <ul class="bento__chips"><li>내시경 확인</li><li>블로우모터 탈거</li></ul>
           <p class="bento__price"><span>현대·기아 기준</span><strong>100,000원~</strong></p>
+          <div class="bento__act">
+            <a class="bento__btn bento__btn--more" href="#pricing">자세히 보기 <b aria-hidden="true">→</b></a>
+            <a class="bento__btn bento__btn--call" href="tel:01088728062">전화 상담</a>
+          </div>
         </div>
       </article>
       <article class="bento__card reveal">
         <div class="bento__img"><img src="images/home/svc-seat.jpg" alt="시트 탈거 후 바닥 세정 사진" width="1200" height="900" loading="lazy"></div>
         <div class="bento__body">
+          <span class="bento__tag">인기</span>
           <h3>시트탈거 실내크리닝</h3>
-          <p>시트를 탈거해 숨은 오염과 냄새의 원인을 세정하고, 바닥 아래 오수까지 뽑아냅니다.</p>
+          <p class="bento__desc">시트를 탈거해 숨은 오염과 냄새의 원인을 세정하고, 바닥 아래 오수까지 뽑아냅니다.</p>
+          <ul class="bento__chips"><li>시트 완전 탈거</li><li>바닥 오수 제거</li></ul>
           <p class="bento__price"><span>경차 기준</span><strong>120,000원~</strong></p>
+          <div class="bento__act">
+            <a class="bento__btn bento__btn--more" href="#pricing">자세히 보기 <b aria-hidden="true">→</b></a>
+            <a class="bento__btn bento__btn--call" href="tel:01088728062">전화 상담</a>
+          </div>
         </div>
       </article>
       <article class="bento__card reveal">
         <div class="bento__img"><img src="images/home/hero-bg.jpg" alt="특수세차 작업 차량 사진" width="1200" height="900" loading="lazy"></div>
         <div class="bento__body">
+          <span class="bento__tag">특수케어</span>
           <h3>특수세차</h3>
-          <p>담배냄새, 구토, 곰팡이, 음식물, 침수차, 반려동물, 신생아 케어 등 원인에 맞춰 작업합니다.</p>
+          <p class="bento__desc">담배냄새, 구토, 곰팡이, 음식물, 침수차, 반려동물, 신생아 케어 등 원인에 맞춰 작업합니다.</p>
+          <ul class="bento__chips"><li>냄새 원인 제거</li><li>원인별 맞춤 시공</li></ul>
           <p class="bento__price"><span>가격</span><strong>원인별 견적</strong></p>
+          <div class="bento__act">
+            <a class="bento__btn bento__btn--more" href="#pricing">자세히 보기 <b aria-hidden="true">→</b></a>
+            <a class="bento__btn bento__btn--call" href="tel:01088728062">전화 상담</a>
+          </div>
         </div>
       </article>
       <article class="bento__card bento__card--wide reveal">
-        <div class="bento__img"><img src="images/home/hero-bg-2.jpg" alt="차량 실내 크리닝 사진" width="1200" height="900" loading="lazy"></div>
+        <div class="bento__img"><img src="images/home/case-bmw5-seat-wash.jpg" alt="시트 탈거 후 시트 세정 작업 사진" width="960" height="720" loading="lazy"></div>
         <div class="bento__body">
+          <span class="bento__tag">출장 · 픽업</span>
           <h3>찾아가는 출장 서비스</h3>
-          <p>고객님이 계신 곳으로 찾아갑니다. 가능 지역과 일정은 전화로 확인해 드립니다.</p>
-          <ul class="mini-chips"><li>파주</li><li>김포</li><li>은평</li><li>강서구</li></ul>
-          <a class="text-link" href="tel:01088728062">출장 가능 여부 문의</a>
+          <p class="bento__desc">고객님이 계신 곳으로 찾아갑니다. 가능 지역과 일정은 전화로 확인해 드립니다.</p>
+          <ul class="bento__chips"><li>파주 · 김포 · 은평</li><li>강서구</li></ul>
+          <p class="bento__price"><span>출장 가능 여부</span><strong>전화 문의</strong></p>
+          <div class="bento__act">
+            <a class="bento__btn bento__btn--more" href="#quote">출장 문의 <b aria-hidden="true">→</b></a>
+            <a class="bento__btn bento__btn--call" href="tel:01088728062">전화 상담</a>
+          </div>
         </div>
       </article>
     </div>
