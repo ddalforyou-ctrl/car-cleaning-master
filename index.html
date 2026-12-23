@@ -2182,6 +2182,26 @@ html.qmodal-open{overflow:hidden}
   #main > .qfs .qf__form{gap:14px}
   #main > .qfs .qf__textarea{min-height:80px}
 }
+
+/* 2026-12-23 — 견적 폼 '오늘 그만보기' 체크박스 + 접힘 상태 */
+.qf-hidebar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.qf-hide{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 13px;border:1.5px solid rgba(11,37,128,.14);border-radius:999px;background:#fff;color:var(--deep);font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer;box-shadow:0 10px 22px -14px rgba(11,37,128,.55);transition:border-color .2s,background-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.qf-hide:hover{border-color:rgba(11,37,128,.32);background:var(--sky)}
+.qf-hide__cb{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid #9fb0c9;border-radius:6px;background:#fff;cursor:pointer;transition:background-color .2s,border-color .2s}
+.qf-hide__cb:checked{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.qf-hide__cb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qf-hidebar[hidden],.qf-mini[hidden]{display:none}
+.qf-mini{display:flex;justify-content:flex-end}
+.qf-mini__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid rgba(11,37,128,.16);border-radius:999px;background:#fff;color:var(--deep);font:800 14px/1 var(--font);letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 22px -14px rgba(11,37,128,.55);transition:border-color .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.qf-mini__btn:hover{border-color:rgba(11,37,128,.32);background:var(--sky)}
+.qf-mini__btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qf-mini__btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#main > .qfs.is-collapsed{padding-bottom:20px}
+@media (max-width:860px){
+  .qf-hidebar{margin-bottom:6px}
+  .qf-hide{min-height:44px;padding:0 14px 0 11px;font-size:13.5px}
+  .qf-mini__btn{min-height:44px;padding:0 16px;font-size:13.5px}
+}
   </style>
 </head>
 <body>
@@ -2226,6 +2246,12 @@ html.qmodal-open{overflow:hidden}
 <!-- ============ 무료 견적 신청 : 1분이면 신청 끝 (문자 전송) · 2026-12-23 홈 첫 화면 상단으로 이동 ============ -->
 <section class="qfs" id="quote" aria-labelledby="quoteTitle">
   <div class="wrap">
+    <div class="qf-hidebar" id="quoteHideBar">
+      <label class="qf-hide" for="quoteHideToday">
+        <input class="qf-hide__cb" id="quoteHideToday" type="checkbox" autocomplete="off">
+        <span>오늘 그만보기</span>
+      </label>
+    </div>
     <div class="qf reveal">
       <div class="qf__box">
         <div class="qf__aside">
@@ -2343,6 +2369,12 @@ html.qmodal-open{overflow:hidden}
           </form>
         </div>
       </div>
+    </div>
+    <div class="qf-mini" id="quoteMini" hidden>
+      <button type="button" class="qf-mini__btn" id="quoteReopen">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>
+        무료 견적 신청 다시 열기
+      </button>
     </div>
   </div>
 </section>
@@ -3590,6 +3622,64 @@ html.qmodal-open{overflow:hidden}
       });
     }, { rootMargin: '-70px 0px -84px 0px', threshold: 0.02 }).observe(qsec);
   }
+
+  /* '오늘 그만보기' — 체크하면 오늘 하루(#quote 폼을 접고) 다음 날 자동으로 다시 표시 (2026-12-23) */
+  var HIDE_KEY = 'ccm_quote_hide_until';
+  var hideBar = document.getElementById('quoteHideBar');
+  var hideCb = document.getElementById('quoteHideToday');
+  var miniBar = document.getElementById('quoteMini');
+  var reopenBtn = document.getElementById('quoteReopen');
+  var qfCard = qsec ? qsec.querySelector('.qf') : null;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (err) {}
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function readHide() { try { return window.localStorage.getItem(HIDE_KEY); } catch (err) { return null; } }
+  function writeHide(v) {
+    try {
+      if (v) window.localStorage.setItem(HIDE_KEY, v);
+      else window.localStorage.removeItem(HIDE_KEY);
+    } catch (err) {}
+  }
+  function applyHidden(hidden, persist, revealNow) {
+    if (!qsec || !qfCard) return;
+    qsec.classList.toggle('is-collapsed', !!hidden);
+    qfCard.hidden = !!hidden;
+    if (hideBar) hideBar.hidden = !!hidden;
+    if (miniBar) miniBar.hidden = !hidden;
+    if (hideCb) hideCb.checked = !!hidden;
+    if (!hidden && revealNow) qfCard.classList.add('is-in');
+    if (persist) writeHide(hidden ? todayStr() : null);
+  }
+  var savedHide = readHide();
+  applyHidden(savedHide === todayStr(), false, false);
+  if (savedHide && savedHide !== todayStr()) writeHide(null);
+
+  if (hideCb) {
+    hideCb.addEventListener('change', function () {
+      applyHidden(hideCb.checked, true, false);
+      if (hideCb.checked) status('오늘 하루 무료 견적 신청 폼을 숨겼습니다. "무료 견적 신청 다시 열기"를 누르면 언제든 다시 볼 수 있습니다.');
+    });
+  }
+  if (reopenBtn) {
+    reopenBtn.addEventListener('click', function () {
+      applyHidden(false, true, true);
+      status('무료 견적 신청 폼을 다시 열었습니다.');
+      if (hideCb) hideCb.focus();
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('a[href="#quote"]')) return;
+    if (qsec && qsec.classList.contains('is-collapsed')) applyHidden(false, true, true);
+  });
 })();
 </script>
 
