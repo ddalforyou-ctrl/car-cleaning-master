@@ -9,7 +9,7 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.kr https://www.googleadservices.com https://ad.doubleclick.net https://pagead2.googlesyndication.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.kr https://www.googleadservices.com https://ad.doubleclick.net https://pagead2.googlesyndication.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.kr https://www.googleadservices.com https://ad.doubleclick.net https://pagead2.googlesyndication.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.kr https://www.googleadservices.com https://ad.doubleclick.net https://pagead2.googlesyndication.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#ffffff">
@@ -2076,6 +2076,10 @@ html.cp-modal-open{overflow:hidden;scrollbar-gutter:stable}
 .qf__submit{width:100%;height:60px;margin-top:2px;border-radius:16px;font-size:17.5px;font-weight:800;gap:8px}
 .qf__submit svg{width:19px;height:19px}
 .qf__submit[disabled]{opacity:.68;cursor:progress;transform:none}
+/* 2026-12-25 — 제출 버튼 바로 아래 '카톡으로 바로 문의하기' 보조 버튼(카카오 노란색) */
+.qf__kakao.btn{width:100%;height:54px;margin-top:-8px;border-radius:16px;background:#FEE500;color:#191919;font-size:16.5px;font-weight:800;gap:8px;text-decoration:none;box-shadow:0 10px 22px -14px rgba(0,0,0,.35)}
+.qf__kakao.btn:hover{background:#ffeb3d}
+.qf__kakao.btn svg{width:20px;height:20px;fill:#191919}
 .qf__subnote{margin:0;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .qf__subnote a{color:var(--blue-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .qf__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -2124,6 +2128,11 @@ html.qmodal-open{overflow:hidden}
 .qdone__act{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .qdone__act .qdone__reopen{grid-column:1/-1;text-decoration:none}
 .qdone__act .btn{text-decoration:none}
+/* 2026-12-25 — 접수 완료 화면: 카톡 바로 상담(노란 버튼) + 전화 상담 */
+.qdone__act .qdone__kakao.btn{grid-column:1/-1;height:56px;padding:0 14px;border-radius:16px;background:#FEE500;color:#191919;font-size:16.5px;font-weight:800;box-shadow:0 12px 24px -14px rgba(0,0,0,.35)}
+.qdone__act .qdone__kakao.btn:hover{background:#ffeb3d}
+.qdone__act .qdone__kakao.btn svg{width:20px;height:20px;fill:#191919}
+.qdone__act .qdone__call{text-decoration:none}
 .qdone__copy.is-copied{border-color:var(--blue);background:var(--sky);color:var(--deep)}
 .qdone__dismiss{display:block;margin:12px auto 0;padding:6px 12px;border:0;background:none;color:var(--muted);font:700 13.5px/1.4 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .qdone__list{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -2131,6 +2140,31 @@ html.qmodal-open{overflow:hidden}
 .qdone__list > div + div{border-top:1px solid var(--line)}
 .qdone__list dt{font-weight:800;color:var(--muted)}
 .qdone__list dd{margin:0;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+
+/* 2026-12-25 — 주문·견적 시트 연동: 방문 방식(매장 방문 / 출장) 선택 카드 · 지점 · 주소 안내 */
+.qf__visit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qf__vcard{position:relative;display:block;min-width:0}
+.qf__vcard input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.qf__vbox{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:78px;padding:12px 14px 12px 48px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.qf__vbox::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #a9b7cc;background:#fff;transition:border-color .2s,background .2s}
+.qf__vbox b{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.qf__vbox small{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--muted)}
+.qf__vcard input:checked + .qf__vbox{border-color:var(--blue);background:var(--sky);box-shadow:0 0 0 3px rgba(20,64,200,.12)}
+.qf__vcard input:checked + .qf__vbox::before{border-color:var(--blue);background:radial-gradient(circle at center,var(--blue) 0 5.5px,#fff 6px)}
+.qf__vcard input:checked + .qf__vbox b{color:var(--deep)}
+.qf__vcard input:checked + .qf__vbox small{color:var(--blue-ink)}
+.qf__vcard input:focus-visible + .qf__vbox{outline:3px solid var(--blue);outline-offset:2px}
+.qf__choices.qf__choices--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qf__visit.is-invalid .qf__vbox,.qf__choices.is-invalid .qf__choice span{border-color:#d92d20;background-color:#fffafa}
+.qf__subpanel{padding:14px 14px 12px;border:1.5px solid #cfe0ff;border-radius:16px;background:var(--soft)}
+.qf__addr--trip .qf__input{border-color:#9fb8ef;background-color:#fbfdff}
+.qf__consent-note{margin:0;padding:0 2px;font-size:12.5px;font-weight:600;line-height:1.6;color:var(--muted)}
+.qf__consent-note b{color:var(--blue-ink);font-weight:800}
+.qf__hp{position:absolute!important;left:-9999px!important;top:auto;width:1px!important;height:1px!important;overflow:hidden;opacity:0;pointer-events:none}
+@media (max-width:360px){
+  .qf__vbox{padding-left:42px}
+  .qf__vbox b{font-size:18px}
+}
 
 /* 견적 섹션 반응형 */
 @media (min-width:1280px){
@@ -2386,7 +2420,7 @@ html.qmodal-open{overflow:hidden}
 
 <main id="main">
 
-<!-- ============ 무료 견적 신청 : 1분이면 신청 끝 (문자 전송) · 2026-12-23 홈 첫 화면 상단으로 이동 ============ -->
+<!-- ============ 무료 견적 신청 : 1분이면 신청 끝 (비공개 구글 시트 접수 + 문자 전송) · 2026-12-25 방문 방식(매장 방문/출장)·연식·희망일시 추가 ============ -->
 <section class="qfs" id="quote" aria-labelledby="quoteTitle">
   <div class="wrap">
     <div class="qf-hidebar" id="quoteHideBar">
@@ -2402,7 +2436,7 @@ html.qmodal-open{overflow:hidden}
           <h2 class="qf__title" id="quoteTitle">무료 견적 신청<em>1분이면 신청 끝</em></h2>
           <p class="qf__lead">남겨주시면 확인 후 빠르게 연락드립니다.</p>
           <ul class="qf__points">
-            <li><span><b>일산본점 · 강서공항점 · 출장</b>원하시는 방식을 고르거나, 상담 후 결정하셔도 됩니다.</span></li>
+            <li><span><b>매장 방문 · 출장</b>일산본점·강서공항점 방문 또는 찾아가는 출장 중 편한 방식을 골라 주세요.</span></li>
             <li><span><b>09:00–20:00 연중무휴</b>접수 내용을 확인하고 빠르게 연락드립니다.</span></li>
             <li><span><b>전화 · 카카오톡 상담</b>급하신 경우 바로 문의하실 수 있습니다.</span></li>
           </ul>
@@ -2414,44 +2448,32 @@ html.qmodal-open{overflow:hidden}
 
         <div class="qf__panel">
           <form class="qf__form" id="quoteForm" novalidate>
-            <div class="qf__field" role="radiogroup" aria-labelledby="qfBranchLabel">
-              <p class="qf__label" id="qfBranchLabel">희망 지점 <span class="qf__tag qf__tag--opt">선택</span></p>
-              <div class="qf__choices">
-                <label class="qf__choice"><input type="radio" name="branch" value="일산본점"><span>일산본점</span></label>
-                <label class="qf__choice"><input type="radio" name="branch" value="강서공항점"><span>강서공항점</span></label>
-                <label class="qf__choice"><input type="radio" name="branch" value="출장 요청" aria-controls="qfRegionWrap"><span>출장 요청</span></label>
-                <label class="qf__choice"><input type="radio" name="branch" value="상담 후 결정" checked><span>상담 후 결정</span></label>
+            <!-- 1) 방문 방식: 매장 방문 / 출장 -->
+            <div class="qf__field" role="radiogroup" aria-labelledby="qfVisitLabel">
+              <p class="qf__label" id="qfVisitLabel">방문 방식 <span class="qf__tag">필수</span></p>
+              <div class="qf__visit">
+                <label class="qf__vcard"><input type="radio" name="visitType" value="매장 방문"><span class="qf__vbox"><b>매장 방문</b><small>일산본점 · 강서공항점</small></span></label>
+                <label class="qf__vcard"><input type="radio" name="visitType" value="출장"><span class="qf__vbox"><b>출장</b><small>찾아가는 출장 서비스</small></span></label>
               </div>
+              <p class="qf__err" id="err-visitType" data-err-for="visitType" role="alert" hidden></p>
             </div>
 
-            <div class="qf__field qf__region" id="qfRegionWrap" hidden>
-              <div class="qf__region-grid">
-                <div class="qf__field">
-                  <label class="qf__label" for="qfRegion">출장 지역 (시·구) <span class="qf__tag">필수</span></label>
-                  <select class="qf__select is-empty" id="qfRegion" name="region" aria-describedby="err-region">
-                    <option value="" selected disabled>시·구를 선택해 주세요</option>
-                    <option value="고양시 일산동구">고양시 일산동구</option>
-                    <option value="고양시 일산서구">고양시 일산서구</option>
-                    <option value="고양시 덕양구">고양시 덕양구</option>
-                    <option value="파주시">파주시</option>
-                    <option value="김포시">김포시</option>
-                    <option value="서울 강서구">서울 강서구</option>
-                    <option value="서울 양천구">서울 양천구</option>
-                    <option value="서울 은평구">서울 은평구</option>
-                    <option value="서울 마포구">서울 마포구</option>
-                    <option value="서울 구로구">서울 구로구</option>
-                    <option value="부천시">부천시</option>
-                    <option value="기타 지역">기타 지역</option>
-                  </select>
-                  <p class="qf__err" id="err-region" data-err-for="region" role="alert" hidden></p>
-                </div>
-                <div class="qf__field">
-                  <label class="qf__label" for="qfDong">동 이름 <span class="qf__tag">필수</span></label>
-                  <input class="qf__input" id="qfDong" name="dong" type="text" autocomplete="off" placeholder="예: 풍동, 마곡동, 운정동" maxlength="20" required aria-describedby="qfRegionHint err-dong">
-                  <p class="qf__err" id="err-dong" data-err-for="dong" role="alert" hidden></p>
-                </div>
+            <!-- 1-1) 매장 방문을 고르면: 방문 지점 -->
+            <div class="qf__field qf__subpanel" id="qfBranchWrap" role="radiogroup" aria-labelledby="qfBranchLabel" hidden>
+              <p class="qf__label" id="qfBranchLabel">방문 지점 <span class="qf__tag">필수</span></p>
+              <div class="qf__choices qf__choices--2">
+                <label class="qf__choice"><input type="radio" name="branch" value="일산본점"><span>일산본점</span></label>
+                <label class="qf__choice"><input type="radio" name="branch" value="강서공항점"><span>강서공항점</span></label>
               </div>
-              <p class="qf__hint" id="qfRegionHint">상세 주소는 받지 않아요. 동까지만 적어 주세요.</p>
+              <p class="qf__err" id="err-branch" data-err-for="branch" role="alert" hidden></p>
+            </div>
+
+            <!-- 2) 주소: 출장이면 출장지 주소(필수) / 매장 방문이면 동네(선택) -->
+            <div class="qf__field" id="qfAddrField">
+              <label class="qf__label" for="qfAddr"><span id="qfAddrLabelText">주소</span> <span class="qf__tag qf__tag--opt" id="qfAddrTag">선택</span></label>
+              <input class="qf__input" id="qfAddr" name="address" type="text" autocomplete="street-address" placeholder="예: 풍동, 마곡동 (출장은 상세 주소)" maxlength="120" aria-describedby="qfAddrHint err-address">
+              <p class="qf__hint" id="qfAddrHint">방문 방식을 고르면 주소 입력 안내가 바뀝니다. 출장은 출장지 주소를 적어 주세요.</p>
+              <p class="qf__err" id="err-address" data-err-for="address" role="alert" hidden></p>
             </div>
 
             <div class="qf__row">
@@ -2467,16 +2489,22 @@ html.qmodal-open{overflow:hidden}
               </div>
             </div>
 
-            <div class="qf__field">
-              <label class="qf__label" for="qfCar">차종 <span class="qf__tag">필수</span></label>
-              <input class="qf__input" id="qfCar" name="car" type="text" autocomplete="off" placeholder="예: 쏘렌토, 카니발, G80" maxlength="40" required aria-describedby="err-car">
-              <p class="qf__err" id="err-car" data-err-for="car" role="alert" hidden></p>
+            <div class="qf__row">
+              <div class="qf__field">
+                <label class="qf__label" for="qfCar">차종 <span class="qf__tag">필수</span></label>
+                <input class="qf__input" id="qfCar" name="car" type="text" autocomplete="off" placeholder="예: 쏘렌토, 카니발, G80" maxlength="40" required aria-describedby="err-car">
+                <p class="qf__err" id="err-car" data-err-for="car" role="alert" hidden></p>
+              </div>
+              <div class="qf__field">
+                <label class="qf__label" for="qfYear">연식 <span class="qf__tag qf__tag--opt">선택</span></label>
+                <input class="qf__input" id="qfYear" name="year" type="text" autocomplete="off" placeholder="예: 2021년식 · 모르면 비워두세요" maxlength="20">
+              </div>
             </div>
 
             <div class="qf__field">
-              <label class="qf__label" for="qfService">희망 서비스 <span class="qf__tag">필수</span></label>
+              <label class="qf__label" for="qfService">희망 시공 <span class="qf__tag">필수</span></label>
               <select class="qf__select" id="qfService" name="service" required aria-describedby="err-service">
-                <option value="" selected disabled>원하시는 서비스를 선택해 주세요</option>
+                <option value="" selected disabled>원하시는 시공을 선택해 주세요</option>
                 <option value="실내크리닝(시트탈거)">실내크리닝(시트탈거)</option>
                 <option value="에바크리닝(내시경 방식)">에바크리닝(내시경 방식)</option>
                 <option value="특수세차(곰팡이·담배·석회물 등)">특수세차(곰팡이·담배·석회물 등)</option>
@@ -2488,25 +2516,41 @@ html.qmodal-open{overflow:hidden}
             </div>
 
             <div class="qf__field">
+              <label class="qf__label" for="qfPreferredAt">희망 날짜·시간 <span class="qf__tag qf__tag--opt">선택</span></label>
+              <input class="qf__input" id="qfPreferredAt" name="preferredAt" type="text" autocomplete="off" placeholder="예: 12월 27일(토) 오전 10시 · 협의 가능" maxlength="40">
+            </div>
+
+            <div class="qf__field">
               <label class="qf__label" for="qfMemo">증상·메모 <span class="qf__tag qf__tag--opt">선택</span></label>
               <textarea class="qf__textarea" id="qfMemo" name="memo" rows="2" maxlength="300" placeholder="예: 커피 흘림, 에어컨 쉰내"></textarea>
             </div>
 
             <div class="qf__field">
               <div class="qf__agree" id="qfAgreeRow">
-                <input class="qf__cb" id="qfAgree" name="agree" type="checkbox" required aria-describedby="err-agree">
-                <label class="qf__cb-label" for="qfAgree">개인정보 수집·이용에 동의합니다</label>
+                <input class="qf__cb" id="qfAgree" name="agree" type="checkbox" required aria-describedby="qfConsentNote err-agree">
+                <label class="qf__cb-label" for="qfAgree">개인정보 수집·이용에 동의합니다 (필수)</label>
                 <button class="qf__view" type="button" data-privacy-open aria-haspopup="dialog">보기</button>
               </div>
+              <p class="qf__consent-note" id="qfConsentNote"><b>수집 항목</b> 이름·연락처·차종·연식·주소·희망 시공·희망 일시·문의내용 &nbsp;·&nbsp; <b>수집 목적</b> 견적 안내·예약 상담 &nbsp;·&nbsp; <b>보유 기간</b> 상담 완료 후 3개월 또는 요청 시 즉시 파기</p>
               <p class="qf__err" id="err-agree" data-err-for="agree" role="alert" hidden></p>
+            </div>
+
+            <!-- 봇 방지용 숨은 칸(사람에게는 보이지 않음) -->
+            <div class="qf__hp" aria-hidden="true">
+              <label for="qfWebsite">웹사이트</label>
+              <input id="qfWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <p class="qf__err" id="err-send" role="alert" hidden></p>
             <button class="btn btn--blue qf__submit" type="submit" id="qfSubmit">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3.5L10.2 14.3M21 3.5l-6.6 17-4.2-6.2-6.2-4.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="qfSubmitLabel">문자로 견적 신청하기</span>
+              <span id="qfSubmitLabel">무료 견적 신청하기</span>
             </button>
-            <p class="qf__subnote">버튼을 누르면 문자 앱이 열리며 내용이 자동으로 채워집니다.<br>급하신 경우 바로 <a href="tel:01088728062">전화</a>·<a href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer">카카오톡</a>으로 문의하실 수 있습니다.</p>
+            <a class="btn qf__kakao" id="qfKakaoHelp" href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer" data-kakao-place="quote_form">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg>
+              카톡으로 바로 문의하기
+            </a>
+            <p class="qf__subnote">버튼을 누르면 접수 내용이 저장되고 문자 앱이 열리며 내용이 자동으로 채워집니다.<br>급하신 경우 바로 <a href="tel:01088728062">전화</a>로도 문의하실 수 있습니다.</p>
             <a id="quoteSmsLaunch" hidden aria-hidden="true" tabindex="-1"></a>
             <p class="qf__sr" id="quoteStatus" role="status" aria-live="polite"></p>
           </form>
@@ -3413,11 +3457,11 @@ html.qmodal-open{overflow:hidden}
     </div>
     <div class="qmodal__body">
       <dl class="qprivacy">
-        <div><dt>수집 항목</dt><dd>이름, 연락처, 차종, 출장 지역(동), 문의내용</dd></div>
+        <div><dt>수집 항목</dt><dd>이름, 연락처, 차종, 연식, 주소(출장지 주소 또는 동네), 희망 시공·일시, 문의내용</dd></div>
         <div><dt>수집·이용 목적</dt><dd>견적 안내 및 예약 상담</dd></div>
         <div><dt>보유 및 이용 기간</dt><dd>상담 완료 후 3개월 또는 요청 시 즉시 파기</dd></div>
         <div><dt>동의를 거부할 권리</dt><dd>거부 시 온라인 견적 신청이 제한되며, 전화·카카오톡 상담은 가능합니다.</dd></div>
-        <div><dt>전송 방식</dt><dd>홈페이지 서버에 저장하지 않으며, 고객님 휴대폰 문자 앱에서 카크리닝마스터(010-8872-8062)로 직접 전송됩니다.</dd></div>
+        <div><dt>전송 방식</dt><dd>카크리닝마스터 비공개 구글 시트에 접수되며, 고객님 휴대폰 문자 앱에서도 카크리닝마스터(010-8872-8062)로 전송됩니다. 홈페이지 서버에는 저장하지 않습니다.</dd></div>
       </dl>
       <p class="qmodal__note">동의하신 내용은 견적 안내와 예약 상담 목적으로만 사용합니다.</p>
       <div class="qmodal__act">
@@ -3428,15 +3472,15 @@ html.qmodal-open{overflow:hidden}
   </div>
 </dialog>
 
-<!-- ============ 문자 견적 신청 안내 모달 ============ -->
+<!-- ============ 견적 신청 접수 안내 모달 ============ -->
 <dialog class="qmodal qmodal--done" id="quoteDoneModal" aria-labelledby="quoteDoneTitle" aria-describedby="quoteDoneDesc">
   <div class="qmodal__inner">
     <div class="qmodal__hd">
-      <button class="qmodal__close" type="button" aria-label="문자 안내 창 닫기" data-done-close>
+      <button class="qmodal__close" type="button" aria-label="견적 신청 안내 창 닫기" data-done-close>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <span class="qdone__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <h2 id="quoteDoneTitle">견적 신청 문자 준비 완료</h2>
+      <h2 id="quoteDoneTitle">견적 신청 준비 완료</h2>
       <p id="quoteDoneDesc">문자 앱이 열리면 그대로 전송해 주세요.</p>
     </div>
     <div class="qmodal__body">
@@ -3446,9 +3490,16 @@ html.qmodal-open{overflow:hidden}
       </div>
       <dl class="qdone__list" id="quoteDoneList"></dl>
       <div class="qmodal__act qdone__act">
+        <a class="btn qdone__kakao" id="quoteKakaoBtn" href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer" data-kakao-place="quote_done">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5c-4.4 0-8 2.8-8 6.2 0 2.2 1.5 4.1 3.7 5.2l-.8 3c-.1.3.3.6.6.4l3.6-2.4c.3 0 .6.1.9.1 4.4 0 8-2.8 8-6.3S16.4 5 12 5z"/></svg>
+          카톡으로 바로 상담하기
+        </a>
         <a class="btn btn--blue qdone__reopen" id="quoteSmsReopen" href="sms:01088728062">문자 앱 다시 열기</a>
         <button class="btn btn--line qdone__copy" type="button" id="quoteCopyBtn"><span id="quoteCopyLabel">내용 복사하기</span></button>
-        <a class="btn btn--line qdone__kakao" href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
+        <a class="btn btn--line qdone__call" id="quoteDoneCall" href="tel:01088728062">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          전화 상담
+        </a>
       </div>
       <button class="qdone__dismiss" type="button" data-done-close>닫기</button>
       <p class="qf__sr" id="quoteCopyStatus" role="status" aria-live="polite"></p>
@@ -3457,17 +3508,27 @@ html.qmodal-open{overflow:hidden}
 </dialog>
 
 <script>
-/* 카크리닝마스터 — 무료 견적 신청 폼 (문자(SMS) 전송)
+/* 카크리닝마스터 — 무료 견적 신청 폼 (비공개 구글 시트 접수 + 문자(SMS) 전송)
    · 유효성 검사 · 연락처 자동 하이픈 · 개인정보 안내 모달 · 문자 앱 호출 + 안내 모달
-   · 홈페이지 서버에는 아무것도 저장·전송하지 않고, 고객 휴대폰 문자 앱으로만 전송합니다. */
+   · 방문 방식(매장 방문 / 출장)에 따라 지점 선택·출장지 주소(필수) 입력칸이 바뀝니다.
+   · ORDER_ENDPOINT(구글 Apps Script 웹 앱 URL)가 비어 있으면 시트 저장은 건너뛰고
+     기존처럼 고객 휴대폰 문자 앱으로만 전송합니다. (안전한 폴백) */
 (function () {
   'use strict';
+
+  /* ===== 구글 시트 연동 설정 =====
+     Apps Script 웹 앱 배포 후 받은 URL(https://script.google.com/macros/s/.../exec)을
+     아래 따옴표 안에 붙여넣으세요. 비워 두면 시트 저장 없이 문자 앱만 열립니다.
+     · 시트는 ddalforyou2@gmail.com 의 "카크리닝마스터 주문·견적 접수"(탭: 주문·견적접수), 비공개입니다.
+     · 이 파일에는 시트 ID·개인정보·비밀값을 넣지 않습니다. (URL은 쓰기 전용 공개 엔드포인트) */
+  var ORDER_ENDPOINT = '';
 
   /* 문자 수신 번호 (홈페이지 대표 번호와 동일) */
   var SMS_CONFIG = { number: '01088728062', display: '010-8872-8062' };
   var MEMO_PLACEHOLDER = '예: 커피 흘림, 에어컨 쉰내';
   var MEMO_PLACEHOLDER_TRIP = '예: 출장 지역(동/아파트), 증상';
-  var TRIP_BRANCH = '출장 요청';
+  var VISIT_STORE = '매장 방문';
+  var VISIT_TRIP = '출장';
 
   var form = document.getElementById('quoteForm');
   if (!form) return;
@@ -3476,13 +3537,21 @@ html.qmodal-open{overflow:hidden}
     name: document.getElementById('qfName'),
     phone: document.getElementById('qfPhone'),
     car: document.getElementById('qfCar'),
+    year: document.getElementById('qfYear'),
+    address: document.getElementById('qfAddr'),
     service: document.getElementById('qfService'),
+    preferredAt: document.getElementById('qfPreferredAt'),
     memo: document.getElementById('qfMemo'),
     agree: document.getElementById('qfAgree'),
-    region: document.getElementById('qfRegion'),
-    dong: document.getElementById('qfDong')
+    hp: document.getElementById('qfWebsite')
   };
-  var regionWrap = document.getElementById('qfRegionWrap');
+  var branchWrap = document.getElementById('qfBranchWrap');
+  var visitBox = form.querySelector('.qf__visit');
+  var branchBox = branchWrap ? branchWrap.querySelector('.qf__choices') : null;
+  var addrField = document.getElementById('qfAddrField');
+  var addrLabelText = document.getElementById('qfAddrLabelText');
+  var addrTag = document.getElementById('qfAddrTag');
+  var addrHint = document.getElementById('qfAddrHint');
   var agreeRow = document.getElementById('qfAgreeRow');
   var submitBtn = document.getElementById('qfSubmit');
   var submitLabel = document.getElementById('qfSubmitLabel');
@@ -3491,6 +3560,7 @@ html.qmodal-open{overflow:hidden}
   var privacyDlg = document.getElementById('privacyModal');
   var doneDlg = document.getElementById('quoteDoneModal');
   var doneList = document.getElementById('quoteDoneList');
+  var doneTitle = document.getElementById('quoteDoneTitle');
   var doneDesc = document.getElementById('quoteDoneDesc');
   var reopenLink = document.getElementById('quoteSmsReopen');
   var launchLink = document.getElementById('quoteSmsLaunch');
@@ -3498,18 +3568,21 @@ html.qmodal-open{overflow:hidden}
   var copyLabel = document.getElementById('quoteCopyLabel');
   var copyStatus = document.getElementById('quoteCopyStatus');
   var lastBody = '';
+  var lastD = null;
   var resetOnClose = false;
   var copyTimer = null;
+  var sending = false;
 
   function status(text) { if (statusEl) statusEl.textContent = text; }
 
   var MESSAGES = {
+    visitType: '방문 방식을 선택해 주세요. (매장 방문 / 출장)',
+    branch: '방문하실 지점을 선택해 주세요. (일산본점 / 강서공항점)',
+    address: '출장지 주소를 입력해 주세요. (도로명·동·호수)',
     name: '이름을 입력해 주세요.',
     phone: '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)',
     car: '차종을 입력해 주세요.',
-    service: '희망 서비스를 선택해 주세요.',
-    region: '출장 지역을 선택해 주세요.',
-    dong: '동 이름을 입력해 주세요. (예: 풍동, 마곡동)',
+    service: '희망 시공을 선택해 주세요.',
     agree: '개인정보 수집·이용에 동의해 주세요.'
   };
 
@@ -3518,12 +3591,19 @@ html.qmodal-open{overflow:hidden}
     if (box) { box.textContent = text || ''; box.hidden = !text; }
     if (key === 'agree') {
       if (agreeRow) agreeRow.classList.toggle('is-invalid', !!text);
+    } else if (key === 'visitType') {
+      if (visitBox) visitBox.classList.toggle('is-invalid', !!text);
+    } else if (key === 'branch') {
+      if (branchBox) branchBox.classList.toggle('is-invalid', !!text);
+    } else if (key === 'address') {
+      if (els.address) els.address.setAttribute('aria-invalid', text ? 'true' : 'false');
+      if (addrField) addrField.classList.toggle('is-invalid', !!text);
     } else if (els[key]) {
       els[key].setAttribute('aria-invalid', text ? 'true' : 'false');
     }
   }
   function clearErrors() {
-    ['name', 'phone', 'car', 'service', 'region', 'dong', 'agree'].forEach(function (k) { setError(k, ''); });
+    ['visitType', 'branch', 'address', 'name', 'phone', 'car', 'service', 'agree'].forEach(function (k) { setError(k, ''); });
     if (sendErr) { sendErr.textContent = ''; sendErr.hidden = true; }
   }
 
@@ -3573,54 +3653,85 @@ html.qmodal-open{overflow:hidden}
     if (els.agree.checked) setError('agree', '');
   });
   els.service.classList.toggle('is-empty', !els.service.value);
-
-  els.region.addEventListener('change', function () {
-    els.region.classList.toggle('is-empty', !els.region.value);
-    if (els.region.getAttribute('aria-invalid') === 'true' && els.region.value) setError('region', '');
-  });
-  els.dong.addEventListener('input', function () {
-    if (els.dong.getAttribute('aria-invalid') === 'true' && els.dong.value.trim()) setError('dong', '');
+  els.address.addEventListener('input', function () {
+    if (els.address.getAttribute('aria-invalid') === 'true' && els.address.value.trim()) setError('address', '');
   });
 
+  function pickedVisitType() {
+    var picked = form.querySelector('input[name="visitType"]:checked');
+    return picked ? picked.value : '';
+  }
   function pickedBranch() {
     var picked = form.querySelector('input[name="branch"]:checked');
-    return picked ? picked.value : '상담 후 결정';
+    return picked ? picked.value : '';
   }
-  function isTrip() { return pickedBranch() === TRIP_BRANCH; }
+  function isTrip() { return pickedVisitType() === VISIT_TRIP; }
+  function isStore() { return pickedVisitType() === VISIT_STORE; }
 
-  /* '출장 요청'을 고를 때만 출장 지역(시·구 + 동) 칸을 보여줍니다. */
-  function syncTrip() {
+  /* 방문 방식에 따라: 매장 방문 → 지점 선택 표시 / 출장 → 출장지 주소(필수) 표시 */
+  function syncVisit() {
+    var store = isStore();
     var trip = isTrip();
-    if (regionWrap) regionWrap.hidden = !trip;
-    if (els.memo) els.memo.placeholder = trip ? MEMO_PLACEHOLDER_TRIP : MEMO_PLACEHOLDER;
-    if (!trip) {
-      if (els.region) { els.region.value = ''; els.region.classList.add('is-empty'); }
-      if (els.dong) els.dong.value = '';
-      setError('region', '');
-      setError('dong', '');
+    if (branchWrap) branchWrap.hidden = !store;
+    if (!store) {
+      form.querySelectorAll('input[name="branch"]').forEach(function (r) { r.checked = false; });
+      setError('branch', '');
+    }
+    if (trip) {
+      if (addrLabelText) addrLabelText.textContent = '출장지 주소';
+      if (addrTag) { addrTag.textContent = '필수'; addrTag.classList.remove('qf__tag--opt'); }
+      els.address.setAttribute('required', '');
+      els.address.placeholder = '예: 고양시 일산동구 풍동 123-4 ○○아파트 101동 1203호';
+      if (addrHint) addrHint.textContent = '방문 시공을 위해 도로명·동·호수까지 적어 주세요. (필수)';
+      if (addrField) addrField.classList.add('qf__addr--trip');
+      els.memo.placeholder = MEMO_PLACEHOLDER_TRIP;
+    } else if (store) {
+      if (addrLabelText) addrLabelText.textContent = '주소 (동네)';
+      if (addrTag) { addrTag.textContent = '선택'; addrTag.classList.add('qf__tag--opt'); }
+      els.address.removeAttribute('required');
+      els.address.placeholder = '예: 풍동, 마곡동, 운정동';
+      if (addrHint) addrHint.textContent = '매장 방문이면 동네만 적어 주세요. (선택이에요)';
+      if (addrField) addrField.classList.remove('qf__addr--trip');
+      els.memo.placeholder = MEMO_PLACEHOLDER;
+      setError('address', '');
+    } else {
+      if (addrLabelText) addrLabelText.textContent = '주소';
+      if (addrTag) { addrTag.textContent = '선택'; addrTag.classList.add('qf__tag--opt'); }
+      els.address.removeAttribute('required');
+      els.address.placeholder = '예: 풍동, 마곡동 (출장은 상세 주소)';
+      if (addrHint) addrHint.textContent = '방문 방식을 고르면 주소 입력 안내가 바뀝니다. 출장은 출장지 주소를 적어 주세요.';
+      if (addrField) addrField.classList.remove('qf__addr--trip');
+      els.memo.placeholder = MEMO_PLACEHOLDER;
     }
   }
-  form.querySelectorAll('input[name="branch"]').forEach(function (r) {
+  form.querySelectorAll('input[name="visitType"]').forEach(function (r) {
     r.addEventListener('change', function () {
-      syncTrip();
-      if (isTrip()) status('출장 요청을 선택했습니다. 출장 지역(시·구)과 동 이름을 입력해 주세요.');
-      else status('희망 지점을 ' + pickedBranch() + '(으)로 선택했습니다.');
+      syncVisit();
+      if (isTrip()) status('출장을 선택했습니다. 출장지 주소를 입력해 주세요.');
+      else if (isStore()) status('매장 방문을 선택했습니다. 방문하실 지점을 골라 주세요.');
     });
   });
-  syncTrip();
+  form.querySelectorAll('input[name="branch"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (isStore() && pickedBranch()) setError('branch', '');
+    });
+  });
+  syncVisit();
 
   function collect() {
-    var trip = isTrip();
     return {
-      branch: pickedBranch(),
-      region: trip ? els.region.value.trim() : '',
-      dong: trip ? els.dong.value.trim() : '',
+      visitType: pickedVisitType(),
+      branch: isStore() ? pickedBranch() : '',
+      address: els.address.value.trim(),
       name: els.name.value.trim(),
       phone: els.phone.value.trim(),
       car: els.car.value.trim(),
+      year: els.year.value.trim(),
       service: els.service.value,
+      preferredAt: els.preferredAt.value.trim(),
       memo: els.memo.value.trim(),
-      agree: els.agree.checked
+      agree: els.agree.checked,
+      website: els.hp ? els.hp.value : ''
     };
   }
 
@@ -3631,19 +3742,25 @@ html.qmodal-open{overflow:hidden}
       setError(key, MESSAGES[key]);
       if (!first) first = el;
     }
+    check('visitType', d.visitType !== '', form.querySelector('input[name="visitType"]'));
+    if (d.visitType === VISIT_STORE) {
+      check('branch', d.branch !== '', form.querySelector('input[name="branch"]'));
+    } else {
+      setError('branch', '');
+    }
+    if (d.visitType === VISIT_TRIP) {
+      check('address', d.address.length > 0, els.address);
+    } else {
+      setError('address', '');
+    }
     check('name', d.name.length > 0, els.name);
     check('phone', phoneOk(d.phone), els.phone);
     check('car', d.car.length > 0, els.car);
     check('service', d.service.length > 0, els.service);
-    if (d.branch === TRIP_BRANCH) {
-      check('region', d.region.length > 0, els.region);
-      check('dong', d.dong.length > 0, els.dong);
-    } else {
-      setError('region', '');
-      setError('dong', '');
-    }
     check('agree', d.agree, els.agree);
-    if (first) first.focus();
+    if (first) {
+      try { first.focus(); } catch (err) {}
+    }
     return !first;
   }
 
@@ -3715,8 +3832,7 @@ html.qmodal-open{overflow:hidden}
     form.reset();
     clearErrors();
     els.service.classList.toggle('is-empty', !els.service.value);
-    if (els.region) els.region.classList.add('is-empty');
-    syncTrip();
+    syncVisit();
     lastBody = '';
     resetCopyLabel();
     if (copyStatus) copyStatus.textContent = '';
@@ -3725,12 +3841,19 @@ html.qmodal-open{overflow:hidden}
 
   /* 문자 본문: [카크리닝마스터 무료 견적 신청] ... */
   function buildSmsBody(d) {
-    var lines = ['[카크리닝마스터 무료 견적 신청]', '지점: ' + d.branch];
-    if (d.branch === TRIP_BRANCH) lines.push('출장 지역: ' + d.region + ' ' + d.dong);
+    var lines = ['[카크리닝마스터 무료 견적 신청]', '방문 방식: ' + d.visitType];
+    if (d.visitType === VISIT_TRIP) {
+      lines.push('출장지 주소: ' + d.address);
+    } else if (d.visitType === VISIT_STORE) {
+      lines.push('방문 지점: ' + d.branch);
+      if (d.address) lines.push('동네: ' + d.address);
+    }
     lines.push('이름: ' + d.name);
     lines.push('연락처: ' + d.phone);
     lines.push('차종: ' + d.car);
-    lines.push('서비스: ' + d.service);
+    if (d.year) lines.push('연식: ' + d.year);
+    lines.push('희망 시공: ' + d.service);
+    if (d.preferredAt) lines.push('희망 날짜·시간: ' + d.preferredAt);
     if (d.memo) lines.push('증상·메모: ' + d.memo);
     return lines.join('\n');
   }
@@ -3751,11 +3874,71 @@ html.qmodal-open{overflow:hidden}
     }
   }
 
+  /* 유입경로: UTM 파라미터 + 외부 referrer (없으면 "직접 방문") */
+  function getSource() {
+    try {
+      var parts = [];
+      var q = new URLSearchParams(window.location.search || '');
+      var utm = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ');
+      if (utm) parts.push('UTM ' + utm);
+      if (document.referrer) {
+        var host = '';
+        try { host = new URL(document.referrer).hostname; } catch (e) { host = ''; }
+        if (host && host !== window.location.hostname) parts.push('유입 ' + host);
+      }
+      return (parts.join(' · ') || '직접 방문').slice(0, 180);
+    } catch (err) { return '직접 방문'; }
+  }
+
+  /* 비공개 구글 시트(Apps Script 웹 앱)로 접수 내용 전송 — 실패해도 문자 전송은 그대로 진행 */
+  function sendToSheet(d) {
+    if (!ORDER_ENDPOINT) return Promise.resolve({ ok: false, skipped: true });
+    var payload = {
+      name: d.name,
+      phone: d.phone,
+      car: d.car,
+      year: d.year,
+      visitType: d.visitType,
+      branch: d.branch,
+      address: d.address,
+      service: d.service,
+      preferredAt: d.preferredAt,
+      memo: d.memo,
+      agree: d.agree === true,
+      source: getSource(),
+      website: d.website || ''
+    };
+    try {
+      return fetch(ORDER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+        redirect: 'follow'
+      }).then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json && json.ok) return { ok: true, row: json.row };
+          return { ok: false, error: json && json.error ? json.error : 'unknown' };
+        })
+        .catch(function () { return { ok: false, error: 'network' }; });
+    } catch (err) {
+      return Promise.resolve({ ok: false, error: 'network' });
+    }
+  }
+
   function showDone(d, url) {
     doneList.textContent = '';
-    var rows = [['희망 지점', d.branch]];
-    if (d.branch === TRIP_BRANCH) rows.push(['출장 지역', d.region + ' ' + d.dong]);
-    rows.push(['이름', d.name], ['연락처', d.phone], ['차종', d.car], ['희망 서비스', d.service]);
+    var rows = [['방문 방식', d.visitType]];
+    if (d.visitType === VISIT_TRIP) {
+      rows.push(['출장지 주소', d.address]);
+    } else if (d.visitType === VISIT_STORE) {
+      rows.push(['방문 지점', d.branch]);
+      if (d.address) rows.push(['주소 (동네)', d.address]);
+    }
+    rows.push(['이름', d.name], ['연락처', d.phone], ['차종', d.car]);
+    if (d.year) rows.push(['연식', d.year]);
+    rows.push(['희망 시공', d.service]);
+    if (d.preferredAt) rows.push(['희망 날짜·시간', d.preferredAt]);
     if (d.memo) rows.push(['증상·메모', d.memo]);
     rows.forEach(function (r) {
       var row = document.createElement('div');
@@ -3764,7 +3947,8 @@ html.qmodal-open{overflow:hidden}
       row.appendChild(dt); row.appendChild(dd); doneList.appendChild(row);
     });
     if (reopenLink) reopenLink.setAttribute('href', url);
-    if (doneDesc) doneDesc.textContent = '문자 앱이 열리면 그대로 전송해 주세요.';
+    if (doneTitle) doneTitle.textContent = '견적 신청 준비 완료';
+    if (doneDesc) doneDesc.textContent = '문자 앱이 열리면 그대로 전송해 주세요. 급하신 분은 아래 카톡이나 전화로 바로 이어서 상담하실 수 있어요.';
     resetCopyLabel();
     if (copyStatus) copyStatus.textContent = '';
     resetOnClose = true;
@@ -3772,7 +3956,7 @@ html.qmodal-open{overflow:hidden}
     if (reopenLink) reopenLink.focus();
     status('문자 앱을 여는 중입니다. 열리지 않으면 문자 앱 다시 열기나 내용 복사하기를 이용해 주세요.');
     if (typeof window.gtag === 'function') {
-      try { window.gtag('event', 'quote_submit', { method: 'sms', branch: d.branch, service: d.service }); } catch (err) {}
+      try { window.gtag('event', 'quote_submit', { method: 'sms', branch: d.branch || d.visitType, service: d.service }); } catch (err) {}
     }
   }
 
@@ -3821,8 +4005,27 @@ html.qmodal-open{overflow:hidden}
     });
   }
 
+  /* 카톡 버튼 클릭 추적 (GA4 kakao_click) — 폼 제출부·접수 완료 화면 공통 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var k = t.closest('a[data-kakao-place]');
+    if (!k) return;
+    if (typeof window.gtag === 'function') {
+      try {
+        window.gtag('event', 'kakao_click', {
+          method: 'kakao',
+          placement: k.getAttribute('data-kakao-place') || '',
+          branch: lastD ? (lastD.branch || lastD.visitType || '') : '',
+          service: lastD ? (lastD.service || '') : ''
+        });
+      } catch (err) {}
+    }
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     var d = collect();
     if (sendErr) { sendErr.textContent = ''; sendErr.hidden = true; }
     if (!validate(d)) {
@@ -3832,8 +4035,25 @@ html.qmodal-open{overflow:hidden}
     var body = buildSmsBody(d);
     var url = buildSmsUrl(body);
     lastBody = body;
+    lastD = d;
+    sending = true;
+    if (submitBtn) submitBtn.disabled = true;
+    var sheetPromise = sendToSheet(d);
     showDone(d, url);
     launchSms(url);
+    sheetPromise.then(function (res) {
+      sending = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (res && res.ok) {
+        if (doneTitle) doneTitle.textContent = '견적 신청 접수 완료';
+        if (doneDesc) doneDesc.textContent = '접수가 저장됐습니다. 급하신 분은 아래 카톡이나 전화로 바로 이어서 상담하실 수 있어요.';
+        status('견적 신청이 접수되었습니다.');
+      } else if (res && res.skipped) {
+        /* 시트 미연결(ORDER_ENDPOINT 비어 있음): 기존 문자 전송만 동작 */
+      } else {
+        status('문자 앱을 여는 중입니다. 열리지 않으면 문자 앱 다시 열기나 내용 복사하기를 이용해 주세요.');
+      }
+    });
   });
 
   /* 모바일에서 견적 폼을 보는 동안 오른쪽 TOP 버튼이 폼을 가리지 않게 */
