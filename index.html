@@ -2080,6 +2080,14 @@ html.cp-modal-open{overflow:hidden;scrollbar-gutter:stable}
 .qf__kakao.btn{width:100%;height:54px;margin-top:-8px;border-radius:16px;background:#FEE500;color:#191919;font-size:16.5px;font-weight:800;gap:8px;text-decoration:none;box-shadow:0 10px 22px -14px rgba(0,0,0,.35)}
 .qf__kakao.btn:hover{background:#ffeb3d}
 .qf__kakao.btn svg{width:20px;height:20px;fill:#191919}
+/* 2026-12-29 — PC 손님용 '견적 내용 복사' 버튼 + 카톡 붙여넣기 안내 */
+.qf__copy.btn{width:100%;height:54px;margin-top:-8px;border-radius:16px;font-size:16px;font-weight:800;gap:8px}
+.qf__copy.btn svg{width:19px;height:19px}
+.qf__copy.is-copied{border-color:var(--blue);background:var(--sky);color:var(--deep)}
+.qf__copy.is-failed{border-color:#d92d20;background:#fff6f5;color:#c81e1e}
+.qf__pcnote{display:none;margin:0;padding:10px 12px;border:1px solid #bfd6ff;border-radius:12px;background:var(--soft);text-align:center;font-size:13px;font-weight:600;line-height:1.55;color:var(--text)}
+.qf__pcnote b{color:var(--blue-ink);font-weight:800}
+@media (min-width:861px){.qf__pcnote{display:block}}
 .qf__subnote{margin:0;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .qf__subnote a{color:var(--blue-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .qf__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -2546,11 +2554,16 @@ html.qmodal-open{overflow:hidden}
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3.5L10.2 14.3M21 3.5l-6.6 17-4.2-6.2-6.2-4.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span id="qfSubmitLabel">무료 견적 신청하기</span>
             </button>
+            <button class="btn btn--line qf__copy" type="button" id="qfCopyBtn">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="qfCopyLabel">견적 내용 복사</span>
+            </button>
             <a class="btn qf__kakao" id="qfKakaoHelp" href="https://pf.kakao.com/_xmFlxmxj/chat" target="_blank" rel="noopener noreferrer" data-kakao-place="quote_form">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg>
               카톡으로 바로 문의하기
             </a>
             <p class="qf__subnote">버튼을 누르면 문자 앱이 열리며 내용이 자동으로 채워집니다.<br>급하신 경우 바로 <a href="tel:01088728062">전화</a>로도 문의하실 수 있습니다.</p>
+            <p class="qf__pcnote" id="qfPcNote">PC에서는 문자 연결이 안 될 수 있어요. <b>[견적 내용 복사]</b>를 눌러 카톡 상담에 붙여넣기 해 주세요.</p>
             <a id="quoteSmsLaunch" hidden aria-hidden="true" tabindex="-1"></a>
             <p class="qf__sr" id="quoteStatus" role="status" aria-live="polite"></p>
           </form>
@@ -3581,6 +3594,9 @@ html.qmodal-open{overflow:hidden}
   var copyBtn = document.getElementById('quoteCopyBtn');
   var copyLabel = document.getElementById('quoteCopyLabel');
   var copyStatus = document.getElementById('quoteCopyStatus');
+  var formCopyBtn = document.getElementById('qfCopyBtn');
+  var formCopyLabel = document.getElementById('qfCopyLabel');
+  var formCopyTimer = null;
   var lastBody = '';
   var lastD = null;
   var resetOnClose = false;
@@ -3842,6 +3858,11 @@ html.qmodal-open{overflow:hidden}
     if (copyBtn) copyBtn.classList.remove('is-copied', 'is-failed');
   }
 
+  function resetFormCopyLabel() {
+    if (formCopyLabel) formCopyLabel.textContent = '견적 내용 복사';
+    if (formCopyBtn) formCopyBtn.classList.remove('is-copied', 'is-failed');
+  }
+
   function resetForm() {
     form.reset();
     clearErrors();
@@ -3849,6 +3870,8 @@ html.qmodal-open{overflow:hidden}
     syncVisit();
     lastBody = '';
     resetCopyLabel();
+    clearTimeout(formCopyTimer);
+    resetFormCopyLabel();
     if (copyStatus) copyStatus.textContent = '';
     status('견적 신청 양식을 새로 준비했습니다.');
   }
@@ -3870,6 +3893,28 @@ html.qmodal-open{overflow:hidden}
     if (d.preferredAt) lines.push('희망 날짜·시간: ' + d.preferredAt);
     if (d.memo) lines.push('증상·메모: ' + d.memo);
     return lines.join('\n');
+  }
+
+  /* PC용 복사 텍스트: 현재 입력된 내용만 보기 좋게 정리 (빈 항목은 생략) */
+  function buildCopyText(d) {
+    var lines = ['[카크리닝마스터 무료 견적 신청]'];
+    if (d.visitType) lines.push('방문 방식: ' + d.visitType);
+    if (d.visitType === VISIT_TRIP) {
+      if (d.address) lines.push('출장지 주소: ' + d.address);
+    } else if (d.visitType === VISIT_STORE) {
+      if (d.branch) lines.push('방문 지점: ' + d.branch);
+      if (d.address) lines.push('동네: ' + d.address);
+    } else if (d.address) {
+      lines.push('주소: ' + d.address);
+    }
+    if (d.name) lines.push('이름: ' + d.name);
+    if (d.phone) lines.push('연락처: ' + d.phone);
+    if (d.car) lines.push('차종: ' + d.car);
+    if (d.year) lines.push('연식: ' + d.year);
+    if (d.service) lines.push('희망 시공: ' + d.service);
+    if (d.preferredAt) lines.push('희망 날짜·시간: ' + d.preferredAt);
+    if (d.memo) lines.push('증상·메모: ' + d.memo);
+    return { text: lines.join('\n'), hasContent: lines.length > 1 };
   }
 
   /* Android 는 ?body=, iOS 는 &body= 형식을 사용합니다. */
@@ -3996,6 +4041,34 @@ html.qmodal-open{overflow:hidden}
       return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
     }
     return new Promise(function (resolve) { resolve(legacyCopy(text)); });
+  }
+
+  if (formCopyBtn) {
+    formCopyBtn.addEventListener('click', function () {
+      var built = buildCopyText(collect());
+      clearTimeout(formCopyTimer);
+      if (!built.hasContent) {
+        if (formCopyLabel) formCopyLabel.textContent = '먼저 견적 내용을 입력해 주세요';
+        formCopyBtn.classList.remove('is-copied');
+        formCopyBtn.classList.add('is-failed');
+        status('복사할 견적 내용이 없습니다. 먼저 내용을 입력해 주세요.');
+        formCopyTimer = setTimeout(resetFormCopyLabel, 2600);
+        return;
+      }
+      copyText(built.text).then(function () {
+        if (formCopyLabel) formCopyLabel.textContent = '복사 완료! 카톡에 붙여넣기 해 주세요';
+        formCopyBtn.classList.add('is-copied');
+        formCopyBtn.classList.remove('is-failed');
+        status('견적 내용이 복사되었습니다. 카톡 상담에 붙여넣기 해 주세요.');
+        formCopyTimer = setTimeout(resetFormCopyLabel, 2800);
+      }, function () {
+        if (formCopyLabel) formCopyLabel.textContent = '복사에 실패했어요. 다시 눌러 주세요';
+        formCopyBtn.classList.add('is-failed');
+        formCopyBtn.classList.remove('is-copied');
+        status('복사에 실패했습니다. 다시 시도해 주세요.');
+        formCopyTimer = setTimeout(resetFormCopyLabel, 2800);
+      });
+    });
   }
 
   if (copyBtn) {
