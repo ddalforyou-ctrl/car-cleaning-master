@@ -50,6 +50,79 @@
       });
     }
 
+    /* 공유하기 — 모바일은 네이티브 공유창, PC·미지원 환경은 링크 복사 + 토스트 */
+    var toastEl = null, toastTimer = null;
+    var showShareToast = function (msg) {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'share-toast';
+        toastEl.setAttribute('role', 'status');
+        toastEl.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg || '링크를 복사했어요! 카톡·문자에 붙여 넣어 보세요.';
+      toastEl.classList.remove('is-show');
+      void toastEl.offsetWidth;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+    };
+    var legacyShareCopy = function (text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    var copyShareUrl = function (url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(url).then(function () { return true; }, function () { return legacyShareCopy(url); });
+      }
+      return Promise.resolve(legacyShareCopy(url));
+    };
+    var shareMeta = function (sel) {
+      var el = document.querySelector(sel);
+      return el ? (el.getAttribute('content') || '').trim() : '';
+    };
+    var doShare = function () {
+      var can = document.querySelector('link[rel="canonical"]');
+      var url = (can && can.href) ? can.href : location.href;
+      var title = shareMeta('meta[property="og:title"]') || document.title;
+      var desc = shareMeta('meta[property="og:description"]') || shareMeta('meta[name="description"]');
+      var track = function (method) {
+        if (typeof window.gtag === 'function') {
+          try { window.gtag('event', 'share', { method: method, content_type: 'case', item_id: location.pathname }); } catch (err) {}
+        }
+      };
+      if (navigator.share) {
+        navigator.share({ title: title, text: desc, url: url }).then(function () {
+          track('web_share');
+        }, function (err) {
+          if (err && err.name === 'AbortError') return;   /* 사용자가 공유창을 닫음: 조용히 무시 */
+          copyShareUrl(url).then(function (ok) {
+            if (ok) { showShareToast(); track('copy_link'); }
+            else showShareToast('링크 복사에 실패했어요. 주소창의 주소를 복사해 주세요.');
+          });
+        });
+      } else {
+        copyShareUrl(url).then(function (ok) {
+          if (ok) { showShareToast(); track('copy_link'); }
+          else showShareToast('링크 복사에 실패했어요. 주소창의 주소를 복사해 주세요.');
+        });
+      }
+    };
+    document.addEventListener('click', function (e) {
+      var btn = (e.target && e.target.closest) ? e.target.closest('[data-share]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      doShare();
+    });
+
     /* 스크롤 등장 */
     var items = document.querySelectorAll('.reveal');
     if (!items.length) return;

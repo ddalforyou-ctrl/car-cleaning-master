@@ -211,3 +211,9 @@ figure{margin:0}
 @media (prefers-reduced-motion:reduce){
   .gallery figure,.other-card,.case-tile,.case-tile-media img{transition:none}
 }
+
+/* ---------- 공유하기 버튼 (개별 시공 사례 히어로) ---------- */
+.btn--share{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-family:inherit}
+.btn--share:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.btn--share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:860px){.case-hero-actions .btn--share{grid-column:1/-1}}
