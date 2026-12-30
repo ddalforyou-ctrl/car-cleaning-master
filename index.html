@@ -1365,6 +1365,10 @@ h1,h2,h3{text-wrap:balance}
 .hero__lead{color:rgba(255,255,255,.88)}
 .hero__lead.hero__lead--why{color:#111;text-shadow:none}
 .hero__lead.hero__lead--why em{color:#0037b8;text-shadow:none}
+.hero__lead--why .hero__caret{display:inline-block;width:.5em;height:1em;vertical-align:-.14em;margin-left:3px;background:#0037b8;border-radius:1px;animation:heroCaret 1s steps(1) infinite}
+.hero__lead--why .hero__caret--done{animation:none;opacity:0;transition:opacity .5s}
+@keyframes heroCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero__lead--why .hero__caret{display:none}}
 @media (max-width:860px){
   .hero{background:linear-gradient(180deg,rgba(4,10,36,.82) 0%,rgba(5,13,44,.72) 55%,rgba(5,14,48,.86) 100%),url("images/home/hero-bg.jpg") center/cover no-repeat,#050e30}
 }
@@ -2617,7 +2621,7 @@ html.qmodal-open{overflow:hidden}
       <p class="hero__kicker">흉내만 내는 저가형 실내크리닝과 비교하지 마세요.</p>
       <h1 class="hero__title">보이지 않는 곳까지,<br><em>새 차처럼</em> 다시.</h1>
       <p class="hero__lead">시트를 떼어내고, 내시경으로 들여다봅니다. <br class="pc">겉만 닦는 세차로는 닿지 않는 곳까지 세정합니다.</p>
-      <p class="hero__lead hero__lead--why"><em>스팀은 결국 물입니다.</em> 물만 뿌려서는 살균이 되지 않습니다. <br class="pc">오염과 소재에 맞는 전용 케미컬로 세정해야 오염물과 세균이 제대로 없어집니다.</p>
+      <p class="hero__lead hero__lead--why" id="heroWhy"><em>스팀은 결국 물입니다.</em> 물만 뿌려서는 살균이 되지 않습니다. 오염과 소재에 맞는 전용 케미컬로 세정해야 오염물과 세균이 제대로 없어집니다.</p>
       <ul class="hero__checks">
         <li>차종별 기준 가격 공개</li>
         <li>내시경으로 직접 확인하며 세척</li>
@@ -4670,6 +4674,48 @@ html.qmodal-open{overflow:hidden}
       e.preventDefault();
       doShare();
     });
+  })();
+</script>
+<script>
+  /* 히어로 노란 강조 박스 — 타자치듯 한 글자씩 나타남 (JS 없으면 원문 그대로 보임) */
+  (function () {
+    var p = document.getElementById('heroWhy');
+    if (!p) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var em = p.querySelector('em');
+    if (!em) return;
+    var emText = em.textContent;
+    var restText = p.textContent.slice(emText.length).replace(/\s+/g, ' ');
+    var h = p.offsetHeight;
+    p.style.minHeight = h + 'px';
+    var emNode = document.createElement('em');
+    var restNode = document.createElement('span');
+    var caret = document.createElement('span');
+    caret.className = 'hero__caret';
+    caret.setAttribute('aria-hidden', 'true');
+    p.textContent = '';
+    p.appendChild(emNode);
+    p.appendChild(restNode);
+    p.appendChild(caret);
+    var i = 0, j = 0;
+    function step() {
+      if (i < emText.length) {
+        emNode.textContent = emText.slice(0, ++i);
+        setTimeout(step, 75);
+        return;
+      }
+      if (j < restText.length) {
+        if (j === 0) {
+          setTimeout(function () { restNode.textContent = restText.slice(0, ++j); setTimeout(step, 30); }, 350);
+          return;
+        }
+        restNode.textContent = restText.slice(0, ++j);
+        setTimeout(step, 30);
+        return;
+      }
+      caret.className = 'hero__caret hero__caret--done';
+    }
+    setTimeout(step, 350);
   })();
 </script>
 <script>
