@@ -4701,21 +4701,22 @@ html.qmodal-open{overflow:hidden}
     function step() {
       if (i < emText.length) {
         emNode.textContent = emText.slice(0, ++i);
-        setTimeout(step, 75);
+        setTimeout(step, 115);
         return;
       }
       if (j < restText.length) {
         if (j === 0) {
-          setTimeout(function () { restNode.textContent = restText.slice(0, ++j); setTimeout(step, 30); }, 350);
+          setTimeout(function () { restNode.textContent = restText.slice(0, ++j); setTimeout(step, 65); }, 700);
           return;
         }
+        var ch = restText.charAt(j);
         restNode.textContent = restText.slice(0, ++j);
-        setTimeout(step, 30);
+        setTimeout(step, ch === '.' ? 550 : 65);
         return;
       }
       caret.className = 'hero__caret hero__caret--done';
     }
-    setTimeout(step, 350);
+    setTimeout(step, 400);
   })();
 </script>
 <script>
