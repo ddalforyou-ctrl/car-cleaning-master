@@ -2426,13 +2426,13 @@ html.qmodal-open{overflow:hidden}
    v14 — '새 차처럼' 새 차 도장면 광택(쉬머 + 별빛 스파클)
    ========================================================= */
 .hero__title em.hero__gloss{
-  background-image:linear-gradient(112deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.96) 50%,rgba(226,247,255,.9) 54%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#f6fcff 0%,#d4f1ff 20%,#8fd4ff 46%,#eaf9ff 58%,#79c9fb 78%,#a9e2ff 100%);
+  background-image:linear-gradient(112deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.72) 44%,#ffffff 50%,rgba(232,250,255,.98) 54%,rgba(255,255,255,0) 64%),linear-gradient(180deg,#e6f6ff 0%,#a3daff 22%,#5cb2f2 46%,#d4f2ff 58%,#4ea9ee 78%,#8ad2ff 100%);
   background-size:320% 100%,100% 100%;
   background-position:100% 0,0 0;
   background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  animation:heroGlossSweep 3.8s cubic-bezier(.4,0,.2,1) infinite;
+  animation:heroGlossSweep 3.8s linear infinite;
 }
 .hero__title em.hero__gloss .hero__spark{
   position:absolute;display:block;font-style:normal;font-weight:400;line-height:1;
@@ -2446,7 +2446,7 @@ html.qmodal-open{overflow:hidden}
 .hero__title em.hero__gloss .hero__spark--2{left:-.38em;bottom:-.02em;font-size:.26em;animation-delay:-1.9s}
 @keyframes heroGlossSweep{
   0%{background-position:100% 0,0 0}
-  58%{background-position:0% 0,0 0}
+  50%{background-position:0% 0,0 0}
   100%{background-position:0% 0,0 0}
 }
 @keyframes heroSparkleTwinkle{
@@ -2468,7 +2468,7 @@ html.qmodal-open{overflow:hidden}
 .hero__kicker.is-typing{position:relative}
 .hero__kicker.is-typing .hero__kicker__ph{visibility:hidden}
 .hero__kicker.is-typing .hero__kicker__txt{position:absolute;left:0;top:0;right:0}
-.hero__kicker__caret{display:inline-block;width:.09em;height:1em;vertical-align:-.14em;margin-left:2px;background:#ffd84d;border-radius:1px;animation:heroKickerCaret 1s steps(1) infinite}
+.hero__kicker__caret{display:inline-block;width:.12em;height:1em;vertical-align:-.14em;margin-left:2px;background:#ffd84d;border-radius:1px;animation:heroKickerCaret 1s steps(1) infinite}
 .hero__kicker__caret--done{animation:none;opacity:0;transition:opacity .45s}
 @keyframes heroKickerCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero__kicker__caret{display:none}}
