@@ -2421,6 +2421,57 @@ html.qmodal-open{overflow:hidden}
 
 .ft__kw-all{margin:-6px 0 14px}
 .ft__kw-all a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff !important;font-weight:700;font-size:14px;text-decoration:none}
+
+/* =========================================================
+   v14 — '새 차처럼' 새 차 도장면 광택(쉬머 + 별빛 스파클)
+   ========================================================= */
+.hero__title em.hero__gloss{
+  background-image:linear-gradient(112deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.96) 50%,rgba(226,247,255,.9) 54%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#f6fcff 0%,#d4f1ff 20%,#8fd4ff 46%,#eaf9ff 58%,#79c9fb 78%,#a9e2ff 100%);
+  background-size:320% 100%,100% 100%;
+  background-position:100% 0,0 0;
+  background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:heroGlossSweep 3.8s cubic-bezier(.4,0,.2,1) infinite;
+}
+.hero__title em.hero__gloss .hero__spark{
+  position:absolute;display:block;font-style:normal;font-weight:400;line-height:1;
+  color:#f4fcff;-webkit-text-fill-color:#f4fcff;background:none;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  text-shadow:0 0 6px rgba(220,246,255,.95),0 0 14px rgba(124,200,255,.65),0 0 24px rgba(124,200,255,.35);
+  opacity:0;transform:scale(.5) rotate(0deg);
+  animation:heroSparkleTwinkle 3.8s ease-in-out infinite;
+}
+.hero__title em.hero__gloss .hero__spark--1{top:-.32em;right:-.42em;font-size:.4em}
+.hero__title em.hero__gloss .hero__spark--2{left:-.38em;bottom:-.02em;font-size:.26em;animation-delay:-1.9s}
+@keyframes heroGlossSweep{
+  0%{background-position:100% 0,0 0}
+  58%{background-position:0% 0,0 0}
+  100%{background-position:0% 0,0 0}
+}
+@keyframes heroSparkleTwinkle{
+  0%,100%{opacity:0;transform:scale(.5) rotate(0deg)}
+  10%{opacity:.95;transform:scale(1.12) rotate(18deg)}
+  22%{opacity:.7;transform:scale(.92) rotate(32deg)}
+  34%{opacity:0;transform:scale(.58) rotate(46deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero__title em.hero__gloss{
+    animation:none;background-image:linear-gradient(180deg,#f6fcff 0%,#d4f1ff 22%,#8fd4ff 48%,#eaf9ff 64%,#7cc8ff 100%);
+    background-size:100% 100%;background-position:0 0;
+  }
+  .hero__title em.hero__gloss .hero__spark{animation:none;opacity:.9;transform:none}
+  .hero__title em.hero__gloss .hero__spark--2{opacity:.6}
+}
+
+/* 히어로 노란 줄 — 타자 효과 (placeholder로 높이 미리 확보, CLS 0) */
+.hero__kicker.is-typing{position:relative}
+.hero__kicker.is-typing .hero__kicker__ph{visibility:hidden}
+.hero__kicker.is-typing .hero__kicker__txt{position:absolute;left:0;top:0;right:0}
+.hero__kicker__caret{display:inline-block;width:.09em;height:1em;vertical-align:-.14em;margin-left:2px;background:#ffd84d;border-radius:1px;animation:heroKickerCaret 1s steps(1) infinite}
+.hero__kicker__caret--done{animation:none;opacity:0;transition:opacity .45s}
+@keyframes heroKickerCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero__kicker__caret{display:none}}
   </style>
 </head>
 <body>
@@ -2619,7 +2670,7 @@ html.qmodal-open{overflow:hidden}
     <div class="hero__text">
       <p class="pill"><span class="pill__dot"></span>실내크리닝 · 에바크리닝 · 특수세차 전문</p>
       <p class="hero__kicker">흉내만 내는 저가형 실내크리닝과 비교하지 마세요.</p>
-      <h1 class="hero__title">보이지 않는 곳까지,<br><em>새 차처럼</em> 다시.</h1>
+      <h1 class="hero__title">보이지 않는 곳까지,<br><em class="hero__gloss">새 차처럼<span class="hero__spark hero__spark--1" aria-hidden="true">✦</span><span class="hero__spark hero__spark--2" aria-hidden="true">✦</span></em> 다시.</h1>
       <p class="hero__lead">시트를 떼어내고, 내시경으로 들여다봅니다. <br class="pc">겉만 닦는 세차로는 닿지 않는 곳까지 세정합니다.</p>
       <p class="hero__lead hero__lead--why" id="heroWhy"><em>스팀은 결국 물입니다.</em> 물만 뿌려서는 살균이 되지 않습니다. 오염과 소재에 맞는 전용 케미컬로 세정해야 오염물과 세균이 제대로 없어집니다.</p>
       <ul class="hero__checks">
@@ -4724,6 +4775,46 @@ html.qmodal-open{overflow:hidden}
       caret.className = 'hero__caret hero__caret--done';
     }
     setTimeout(step, 400);
+  })();
+</script>
+<script>
+  /* 히어로 노란 줄 — 타자치듯 한 글자씩 나타남 (JS 없으면 원문 그대로 보임) */
+  (function () {
+    var p = document.querySelector('.hero__kicker');
+    if (!p) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var full = p.textContent;
+    if (!full || !full.trim()) return;
+    var ph = document.createElement('span');
+    ph.className = 'hero__kicker__ph';
+    ph.textContent = full;
+    ph.setAttribute('aria-hidden', 'true');
+    var live = document.createElement('span');
+    live.className = 'hero__kicker__txt';
+    var tn = document.createTextNode('');
+    live.appendChild(tn);
+    var caret = document.createElement('span');
+    caret.className = 'hero__kicker__caret';
+    caret.setAttribute('aria-hidden', 'true');
+    live.appendChild(caret);
+    p.textContent = '';
+    p.appendChild(ph);
+    p.appendChild(live);
+    p.classList.add('is-typing');
+    var i = 0;
+    function step() {
+      if (i < full.length) {
+        tn.nodeValue = full.slice(0, ++i);
+        var ch = full.charAt(i - 1);
+        var delay = 100;
+        if (ch === ' ') delay = 140;
+        else if (ch === ',' || ch === '.') delay = 430;
+        setTimeout(step, delay);
+        return;
+      }
+      setTimeout(function () { caret.classList.add('hero__kicker__caret--done'); }, 1300);
+    }
+    setTimeout(step, 450);
   })();
 </script>
 <script>
